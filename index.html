@@ -1,0 +1,3068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenHaat — Bangladesh's Eco Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:#1a3a2a; --moss:#2d5a3d; --leaf:#4a8c5c; --lime:#8bc34a;
+  --earth:#8b6914; --sand:#f5efe0; --cream:#fdfaf4; --bark:#3d2b1f;
+  --white:#fff; --text:#1a1a1a; --muted:#6b7280; --border:#e5e0d0;
+  --card:#fff; --tag:#eef7ee; --red:#ef5350; --blue:#1565c0;
+  --shadow: 0 4px 24px rgba(26,58,42,0.08);
+  --shadow-lg: 0 12px 40px rgba(26,58,42,0.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Geist',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+h1,h2,h3,h4,h5,h6{font-family:'Geist',sans-serif;}
+a{text-decoration:none;color:inherit;}
+button{font-family:'Geist',sans-serif;cursor:pointer;}
+input,textarea,select{font-family:'Geist',sans-serif;}
+img{max-width:100%;}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--leaf);border-radius:3px;}
+
+/* ─── PAGE TRANSITION ─── */
+#app{animation:fadeIn 0.25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(253,250,244,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 2rem;gap:1.5rem;}
+.nav-logo{font-family:'Geist',sans-serif;font-weight:800;font-size:1.35rem;color:var(--forest);display:flex;align-items:center;gap:0.4rem;cursor:pointer;}
+.logo-dot{width:9px;height:9px;background:var(--lime);border-radius:50%;display:inline-block;}
+.nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none;margin-left:1rem;}
+.nav-links a{font-size:0.88rem;font-weight:500;color:var(--text);transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--leaf);}
+.nav-spacer{flex:1;}
+.nav-actions{display:flex;align-items:center;gap:0.8rem;}
+.nav-icon-btn{background:none;border:none;font-size:1.2rem;padding:0.35rem;color:var(--forest);position:relative;transition:transform .2s;}
+.nav-icon-btn:hover{transform:scale(1.1);}
+.nav-badge{position:absolute;top:-3px;right:-3px;background:var(--lime);color:var(--forest);font-size:0.6rem;font-weight:800;font-family:'Geist',sans-serif;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.btn-nav-vendor{background:var(--forest);color:#fff;padding:0.45rem 1.1rem;border-radius:100px;font-family:'Geist',sans-serif;font-size:0.82rem;font-weight:700;border:none;transition:background .2s,transform .15s;}
+.btn-nav-vendor:hover{background:var(--moss);transform:translateY(-1px);}
+.btn-nav-login{background:transparent;color:var(--forest);padding:0.45rem 1.1rem;border-radius:100px;font-family:'Geist',sans-serif;font-size:0.82rem;font-weight:700;border:1.5px solid var(--border);transition:border-color .2s;}
+.btn-nav-login:hover{border-color:var(--leaf);}
+
+/* ─── MAIN CONTENT ─── */
+#app{padding-top:64px;min-height:100vh;}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.75rem 1.6rem;border-radius:100px;font-family:'Geist',sans-serif;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s;}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--lime);color:var(--forest);}
+.btn-primary:hover{box-shadow:0 6px 20px rgba(139,195,74,.35);}
+.btn-dark{background:var(--forest);color:#fff;}
+.btn-dark:hover{background:var(--moss);box-shadow:0 6px 20px rgba(26,58,42,.2);}
+.btn-outline{background:transparent;color:var(--forest);border:1.5px solid var(--border);}
+.btn-outline:hover{border-color:var(--leaf);}
+.btn-ghost{background:transparent;color:var(--muted);border:none;}
+.btn-sm{padding:0.5rem 1.1rem;font-size:0.8rem;}
+.btn-lg{padding:0.9rem 2rem;font-size:1rem;}
+.btn-full{width:100%;justify-content:center;}
+.btn-red{background:var(--red);color:#fff;}
+
+/* ─── FORM ELEMENTS ─── */
+.form-group{margin-bottom:1.2rem;}
+.form-label{display:block;font-size:0.82rem;font-weight:600;color:var(--forest);margin-bottom:0.4rem;font-family:'Geist',sans-serif;}
+.form-input{width:100%;padding:0.75rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-size:0.9rem;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;}
+.form-input:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(74,140,92,.1);}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;}
+.form-textarea{resize:vertical;min-height:100px;}
+.form-hint{font-size:0.75rem;color:var(--muted);margin-top:0.3rem;}
+.form-error{font-size:0.75rem;color:var(--red);margin-top:0.3rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+/* ─── CARDS ─── */
+.card{background:#fff;border-radius:20px;border:1.5px solid var(--border);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--leaf);}
+
+/* ─── SECTION HEADERS ─── */
+.sec-label{font-size:0.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);margin-bottom:.6rem;}
+.sec-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:var(--forest);letter-spacing:-.02em;line-height:1.1;margin-bottom:.8rem;}
+.sec-sub{font-size:.95rem;color:var(--muted);line-height:1.7;font-weight:300;}
+.sec-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;}
+.view-all{font-family:'Geist',sans-serif;font-size:.82rem;font-weight:700;color:var(--forest);display:flex;align-items:center;gap:.3rem;border-bottom:1.5px solid var(--forest);padding-bottom:2px;transition:color .2s;}
+.view-all:hover{color:var(--leaf);border-color:var(--leaf);}
+
+/* ─── PRODUCT CARD ─── */
+.product-card{background:#fff;border-radius:20px;border:1.5px solid var(--border);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer;}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--leaf);}
+.product-img{height:190px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;}
+.product-badge{position:absolute;top:10px;left:10px;padding:.2rem .6rem;border-radius:100px;font-family:'Geist',sans-serif;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;}
+.badge-pop{background:var(--lime);color:var(--forest);}
+.badge-new{background:var(--forest);color:#fff;}
+.badge-sale{background:var(--red);color:#fff;}
+.wish-btn{position:absolute;top:10px;right:10px;background:#fff;border:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:transform .15s;}
+.wish-btn:hover{transform:scale(1.15);}
+.product-info{padding:1.1rem;}
+.product-vendor{font-size:.7rem;color:var(--leaf);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem;}
+.product-name{font-family:'Geist',sans-serif;font-size:.95rem;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:.5rem;}
+.product-tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.7rem;}
+.ptag{background:var(--tag);color:var(--leaf);font-size:.65rem;font-weight:600;padding:.18rem .55rem;border-radius:100px;}
+.product-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;border-top:1px solid var(--border);}
+.product-price{font-family:'Geist',sans-serif;font-size:1.05rem;font-weight:800;color:var(--forest);}
+.product-price-old{font-size:.78rem;color:var(--muted);text-decoration:line-through;margin-left:.3rem;font-weight:400;}
+.add-btn{background:var(--forest);color:#fff;border:none;padding:.45rem .95rem;border-radius:100px;font-family:'Geist',sans-serif;font-size:.75rem;font-weight:700;transition:background .2s,transform .15s;}
+.add-btn:hover{background:var(--leaf);transform:scale(1.03);}
+
+/* ─── STAR RATING ─── */
+.stars{color:#f59e0b;font-size:.85rem;letter-spacing:.05em;}
+.rating-text{font-size:.78rem;color:var(--muted);margin-left:.3rem;}
+
+/* ─── BREADCRUMB ─── */
+.breadcrumb{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted);margin-bottom:1.5rem;flex-wrap:wrap;}
+.breadcrumb a{color:var(--muted);transition:color .2s;}
+.breadcrumb a:hover{color:var(--leaf);}
+.breadcrumb span{color:var(--text);font-weight:500;}
+
+/* ─── TAGS/FILTERS ─── */
+.filter-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.chip{padding:.4rem 1rem;border-radius:100px;font-size:.8rem;font-weight:600;border:1.5px solid var(--border);background:#fff;color:var(--text);cursor:pointer;transition:all .2s;font-family:'Geist',sans-serif;}
+.chip:hover,.chip.active{background:var(--forest);color:#fff;border-color:var(--forest);}
+
+/* ─── SIDEBAR ─── */
+.sidebar-title{font-family:'Geist',sans-serif;font-size:.9rem;font-weight:700;color:var(--forest);margin-bottom:1rem;}
+.sidebar-section{margin-bottom:1.8rem;}
+.sidebar-item{display:flex;align-items:center;gap:.5rem;padding:.4rem 0;cursor:pointer;font-size:.85rem;color:var(--text);transition:color .2s;}
+.sidebar-item:hover{color:var(--leaf);}
+.sidebar-item input{accent-color:var(--leaf);}
+
+/* ─── PAGINATION ─── */
+.pagination{display:flex;gap:.4rem;justify-content:center;margin-top:3rem;}
+.page-btn{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-family:'Geist',sans-serif;font-size:.85rem;font-weight:700;color:var(--text);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.page-btn:hover,.page-btn.active{background:var(--forest);color:#fff;border-color:var(--forest);}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--forest);color:#fff;padding:.75rem 1.5rem;border-radius:100px;font-family:'Geist',sans-serif;font-size:.83rem;font-weight:600;z-index:9999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 20px rgba(26,58,42,.3);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ─── CART DRAWER ─── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:990;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:400px;background:#fff;z-index:991;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,.12);}
+.cart-drawer.open{transform:translateX(0);}
+.drawer-header{padding:1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.drawer-title{font-family:'Geist',sans-serif;font-size:1.1rem;font-weight:800;color:var(--forest);}
+.close-btn{background:none;border:none;font-size:1.2rem;color:var(--muted);transition:color .2s;}
+.close-btn:hover{color:var(--forest);}
+.drawer-body{flex:1;overflow-y:auto;padding:1rem;}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;gap:1rem;color:var(--muted);}
+.cart-empty-icon{font-size:3rem;}
+.cart-item{display:flex;gap:.8rem;padding:1rem;border-radius:12px;border:1.5px solid var(--border);margin-bottom:.7rem;background:var(--cream);}
+.ci-img{width:54px;height:54px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;background:var(--tag);}
+.ci-details{flex:1;}
+.ci-name{font-family:'Geist',sans-serif;font-size:.88rem;font-weight:700;color:var(--forest);margin-bottom:.15rem;}
+.ci-price{font-size:.82rem;color:var(--leaf);font-weight:600;}
+.ci-qty{display:flex;align-items:center;gap:.4rem;margin-top:.4rem;}
+.qty-btn{width:22px;height:22px;background:var(--tag);border:none;border-radius:6px;font-family:'Geist',sans-serif;font-weight:700;font-size:.85rem;color:var(--forest);display:flex;align-items:center;justify-content:center;transition:background .15s;}
+.qty-btn:hover{background:var(--border);}
+.qty-num{font-size:.82rem;font-weight:600;min-width:18px;text-align:center;}
+.ci-remove{background:none;border:none;color:var(--muted);font-size:.95rem;align-self:flex-start;transition:color .2s;}
+.ci-remove:hover{color:var(--red);}
+.drawer-footer{padding:1.3rem;border-top:1px solid var(--border);}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.85rem;color:var(--muted);}
+.cart-grand{display:flex;justify-content:space-between;font-family:'Geist',sans-serif;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:1rem;padding-top:.5rem;border-top:1px solid var(--border);}
+
+/* ─── HERO ─── */
+.hero{background:var(--forest);min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;pointer-events:none;}
+.hero-bg::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;border:1px solid rgba(139,195,74,.07);top:-250px;right:-200px;}
+.hero-bg::after{content:'';position:absolute;width:500px;height:500px;border-radius:50%;border:1px solid rgba(139,195,74,.05);bottom:-150px;left:-150px;}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(circle at 25% 60%,rgba(139,195,74,.06) 0%,transparent 55%),radial-gradient(circle at 75% 25%,rgba(74,140,92,.1) 0%,transparent 45%);}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem 4rem;position:relative;z-index:2;}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(139,195,74,.13);border:1px solid rgba(139,195,74,.28);color:var(--lime);padding:.38rem .9rem;border-radius:100px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;width:fit-content;margin-bottom:1.8rem;}
+.hero-title{font-size:clamp(2.8rem,5vw,4.8rem);font-weight:800;color:#fff;line-height:1.05;margin-bottom:1.3rem;letter-spacing:-.02em;}
+.hero-title em{font-style:normal;color:var(--lime);}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.58);line-height:1.72;max-width:430px;margin-bottom:2.2rem;font-weight:300;}
+.hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.8rem;padding-top:2.2rem;border-top:1px solid rgba(255,255,255,.1);}
+.stat-num{font-family:'Geist',sans-serif;font-size:1.7rem;font-weight:800;color:#fff;display:block;}
+.stat-label{font-size:.75rem;color:rgba(255,255,255,.4);font-weight:300;}
+.hero-right{display:flex;align-items:center;justify-content:center;padding:5rem 4rem 4rem 2rem;position:relative;z-index:2;}
+.hero-cards{position:relative;width:320px;height:400px;}
+.hc{position:absolute;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.3rem;transition:transform .3s;}
+.hc:hover{transform:translateY(-5px) !important;}
+.hc-main{width:220px;top:0;left:50px;}
+.hc-s1{width:170px;bottom:90px;left:-15px;transform:rotate(-4deg);}
+.hc-s2{width:155px;bottom:70px;right:-5px;transform:rotate(3deg);}
+.hc-em{font-size:2.2rem;display:block;margin-bottom:.6rem;}
+.hc-em-sm{font-size:1.6rem;display:block;margin-bottom:.4rem;}
+.hc-n{font-family:'Geist',sans-serif;font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.2rem;}
+.hc-n-sm{font-family:'Geist',sans-serif;font-size:.78rem;font-weight:700;color:#fff;}
+.hc-v{font-size:.72rem;color:rgba(255,255,255,.42);}
+.hc-p{font-family:'Geist',sans-serif;font-size:1rem;font-weight:800;color:var(--lime);margin-top:.6rem;}
+.hc-p-sm{font-family:'Geist',sans-serif;font-size:.88rem;font-weight:800;color:var(--lime);margin-top:.35rem;}
+
+/* ─── MARQUEE ─── */
+.marquee{background:var(--lime);padding:.65rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-block;animation:marquee 22s linear infinite;font-family:'Geist',sans-serif;font-size:.8rem;font-weight:700;color:var(--forest);letter-spacing:.05em;text-transform:uppercase;}
+.marquee-inner span{margin:0 1.8rem;}
+.mdot{opacity:.35;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ─── CATEGORY CARDS ─── */
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.9rem;}
+.cat-card{background:var(--tag);border:1.5px solid transparent;border-radius:14px;padding:1.3rem .9rem;text-align:center;cursor:pointer;transition:all .2s;}
+.cat-card:hover,.cat-card.active{background:var(--forest);border-color:var(--forest);transform:translateY(-3px);box-shadow:0 8px 22px rgba(26,58,42,.14);}
+.cat-card:hover .cat-name,.cat-card.active .cat-name{color:#fff;}
+.cat-card:hover .cat-count,.cat-card.active .cat-count{color:rgba(255,255,255,.45);}
+.cat-icon{font-size:1.8rem;display:block;margin-bottom:.5rem;}
+.cat-name{font-family:'Geist',sans-serif;font-size:.8rem;font-weight:700;color:var(--forest);}
+.cat-count{font-size:.7rem;color:var(--muted);margin-top:.15rem;}
+
+/* ─── VENDOR CARD ─── */
+.vendor-card-ui{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:1.5rem;transition:all .2s;cursor:pointer;}
+.vendor-card-ui:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--leaf);}
+.vc-avatar{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem;}
+.vc-name{font-family:'Geist',sans-serif;font-size:1rem;font-weight:700;color:var(--forest);}
+.vc-loc{font-size:.75rem;color:var(--muted);margin-bottom:.8rem;}
+.vc-tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.vc-stat{display:flex;gap:1.2rem;}
+.vcs-n{font-family:'Geist',sans-serif;font-size:1rem;font-weight:800;color:var(--forest);display:block;}
+.vcs-l{font-size:.7rem;color:var(--muted);}
+
+/* ─── WHY CARD ─── */
+.why-card{background:#fff;border-radius:18px;padding:1.8rem;border:1.5px solid var(--border);transition:transform .2s,box-shadow .2s;}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.why-icon{width:48px;height:48px;background:var(--tag);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem;}
+.why-title{font-family:'Geist',sans-serif;font-size:1rem;font-weight:700;color:var(--forest);margin-bottom:.5rem;}
+.why-desc{font-size:.87rem;color:var(--muted);line-height:1.7;font-weight:300;}
+
+/* ─── FOOTER ─── */
+footer{background:var(--bark);color:#fff;padding:4rem 2rem 2rem;}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:2rem;}
+.footer-brand{font-family:'Geist',sans-serif;font-size:1.45rem;font-weight:800;margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem;}
+.footer-tagline{font-size:.87rem;color:rgba(255,255,255,.42);line-height:1.72;font-weight:300;max-width:270px;margin-bottom:1.3rem;}
+.footer-socials{display:flex;gap:.5rem;}
+.soc-btn{width:34px;height:34px;background:rgba(255,255,255,.07);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.85rem;cursor:pointer;transition:background .2s;}
+.soc-btn:hover{background:rgba(255,255,255,.15);}
+.footer-col h5{font-family:'Geist',sans-serif;font-size:.87rem;font-weight:700;margin-bottom:1.1rem;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+.footer-links a{color:rgba(255,255,255,.42);font-size:.83rem;font-weight:300;transition:color .2s;cursor:pointer;}
+.footer-links a:hover{color:var(--lime);}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.28);font-weight:300;}
+.footer-badges{display:flex;gap:.4rem;flex-wrap:wrap;}
+.f-badge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);padding:.28rem .75rem;border-radius:100px;font-size:.7rem;color:rgba(255,255,255,.38);}
+
+/* ─── PAGE CONTAINER ─── */
+.page-wrap{max-width:1200px;margin:0 auto;padding:3rem 2rem;}
+.page-wrap-wide{padding:0;}
+
+/* ─── PRODUCT DETAIL ─── */
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.pd-img-main{height:420px;background:linear-gradient(135deg,#e8f5e0,#c8e6c9);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:7rem;border:1.5px solid var(--border);cursor:pointer;}
+.pd-thumbs{display:flex;gap:.6rem;margin-top:.8rem;}
+.pd-thumb{width:70px;height:70px;border-radius:12px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;transition:border-color .2s;}
+.pd-thumb:hover,.pd-thumb.active{border-color:var(--leaf);}
+.pd-info{padding-top:.5rem;}
+.pd-vendor-link{font-size:.78rem;color:var(--leaf);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;cursor:pointer;}
+.pd-vendor-link:hover{text-decoration:underline;}
+.pd-title{font-size:1.8rem;font-weight:800;color:var(--forest);margin-bottom:.6rem;letter-spacing:-.01em;}
+.pd-rating{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;}
+.pd-price{font-size:2rem;font-weight:800;color:var(--forest);font-family:'Geist',sans-serif;margin-bottom:1.5rem;}
+.pd-price-old{font-size:1rem;color:var(--muted);text-decoration:line-through;font-weight:400;margin-left:.5rem;}
+.pd-desc{font-size:.93rem;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:1.5rem;}
+.pd-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.pd-qty{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.pd-qty-label{font-family:'Geist',sans-serif;font-size:.85rem;font-weight:700;color:var(--forest);}
+.pd-qty-ctrl{display:flex;align-items:center;gap:.5rem;background:var(--tag);border-radius:100px;padding:.3rem .5rem;}
+.pd-qty-btn{width:28px;height:28px;background:#fff;border:none;border-radius:50%;font-family:'Geist',sans-serif;font-weight:700;font-size:1rem;color:var(--forest);box-shadow:0 1px 4px rgba(0,0,0,.08);transition:box-shadow .15s;}
+.pd-qty-btn:hover{box-shadow:0 2px 8px rgba(0,0,0,.14);}
+.pd-qty-num{font-family:'Geist',sans-serif;font-weight:700;min-width:28px;text-align:center;}
+.pd-actions{display:flex;gap:.8rem;margin-bottom:2rem;flex-wrap:wrap;}
+.pd-meta{border-top:1px solid var(--border);padding-top:1.5rem;}
+.pd-meta-item{display:flex;gap:.6rem;align-items:flex-start;font-size:.85rem;margin-bottom:.7rem;color:var(--muted);}
+.pd-meta-item strong{color:var(--forest);font-weight:600;min-width:100px;}
+.pd-tabs{display:flex;gap:0;border-bottom:1.5px solid var(--border);margin-bottom:2rem;margin-top:3rem;}
+.pd-tab{padding:.75rem 1.5rem;font-family:'Geist',sans-serif;font-size:.88rem;font-weight:700;color:var(--muted);border:none;background:none;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:color .2s,border-color .2s;}
+.pd-tab.active{color:var(--forest);border-color:var(--forest);}
+.review-card{background:var(--cream);border-radius:14px;padding:1.2rem;margin-bottom:.8rem;border:1px solid var(--border);}
+.review-author{font-family:'Geist',sans-serif;font-size:.88rem;font-weight:700;color:var(--forest);margin-bottom:.2rem;}
+.review-date{font-size:.72rem;color:var(--muted);}
+.review-text{font-size:.87rem;color:var(--text);line-height:1.65;margin-top:.5rem;font-weight:300;}
+
+/* ─── CHECKOUT ─── */
+.checkout-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:2.5rem;align-items:start;}
+.checkout-section{background:#fff;border-radius:18px;padding:1.8rem;border:1.5px solid var(--border);margin-bottom:1.2rem;}
+.checkout-section-title{font-family:'Geist',sans-serif;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:1.3rem;display:flex;align-items:center;gap:.6rem;}
+.payment-option{display:flex;align-items:center;gap:.8rem;padding:.9rem;border:1.5px solid var(--border);border-radius:12px;margin-bottom:.6rem;cursor:pointer;transition:border-color .2s,background .2s;}
+.payment-option:hover,.payment-option.selected{border-color:var(--leaf);background:var(--tag);}
+.payment-icon{font-size:1.5rem;}
+.payment-name{font-family:'Geist',sans-serif;font-size:.9rem;font-weight:700;color:var(--forest);}
+.payment-desc{font-size:.75rem;color:var(--muted);}
+.order-summary-card{background:#fff;border-radius:18px;padding:1.8rem;border:1.5px solid var(--border);position:sticky;top:80px;}
+.os-title{font-family:'Geist',sans-serif;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:1.2rem;}
+.os-item{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:.6rem;}
+.os-total{display:flex;justify-content:space-between;font-family:'Geist',sans-serif;font-size:1rem;font-weight:800;color:var(--forest);padding-top:.8rem;border-top:1.5px solid var(--border);margin-top:.8rem;}
+
+/* ─── ORDER CONFIRM ─── */
+.confirm-wrap{max-width:600px;margin:0 auto;text-align:center;padding:4rem 2rem;}
+.confirm-icon{font-size:5rem;margin-bottom:1.5rem;display:block;}
+.confirm-title{font-size:2rem;font-weight:800;color:var(--forest);margin-bottom:.8rem;}
+.confirm-sub{font-size:1rem;color:var(--muted);line-height:1.7;font-weight:300;margin-bottom:2rem;}
+.order-card{background:#fff;border-radius:18px;padding:1.8rem;border:1.5px solid var(--border);text-align:left;margin-bottom:1.5rem;}
+.order-card-title{font-family:'Geist',sans-serif;font-size:.88rem;font-weight:700;color:var(--forest);margin-bottom:1rem;}
+.order-detail-row{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:.5rem;}
+.order-detail-row strong{color:var(--text);}
+.order-track{display:flex;gap:0;margin-top:1rem;}
+.track-step{flex:1;text-align:center;position:relative;}
+.track-step::before{content:'';position:absolute;top:12px;left:50%;width:100%;height:2px;background:var(--border);}
+.track-step:last-child::before{display:none;}
+.track-dot{width:26px;height:26px;border-radius:50%;background:var(--border);margin:0 auto .4rem;display:flex;align-items:center;justify-content:center;font-size:.7rem;position:relative;z-index:1;}
+.track-dot.done{background:var(--lime);}
+.track-dot.active{background:var(--forest);color:#fff;}
+.track-label{font-size:.68rem;color:var(--muted);}
+
+/* ─── ACCOUNT ─── */
+.account-grid{display:grid;grid-template-columns:240px 1fr;gap:2rem;align-items:start;}
+.account-sidebar{background:#fff;border-radius:18px;padding:1.5rem;border:1.5px solid var(--border);position:sticky;top:80px;}
+.account-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--lime));display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem;}
+.account-name{font-family:'Geist',sans-serif;font-size:1rem;font-weight:700;color:var(--forest);text-align:center;margin-bottom:.2rem;}
+.account-email{font-size:.75rem;color:var(--muted);text-align:center;margin-bottom:1.5rem;}
+.account-menu{list-style:none;}
+.account-menu li{margin-bottom:.2rem;}
+.account-menu a{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;border-radius:10px;font-size:.87rem;font-weight:500;color:var(--text);transition:background .2s,color .2s;cursor:pointer;}
+.account-menu a:hover,.account-menu a.active{background:var(--tag);color:var(--forest);}
+.account-content{background:#fff;border-radius:18px;padding:1.8rem;border:1.5px solid var(--border);}
+.order-row{display:flex;align-items:center;gap:1rem;padding:1rem;border-radius:12px;border:1.5px solid var(--border);margin-bottom:.7rem;cursor:pointer;transition:border-color .2s;}
+.order-row:hover{border-color:var(--leaf);}
+.or-icon{width:44px;height:44px;border-radius:10px;background:var(--tag);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.or-details{flex:1;}
+.or-id{font-family:'Geist',sans-serif;font-size:.9rem;font-weight:700;color:var(--forest);}
+.or-date{font-size:.75rem;color:var(--muted);}
+.or-status{padding:.25rem .7rem;border-radius:100px;font-size:.7rem;font-weight:700;font-family:'Geist',sans-serif;}
+.status-delivered{background:#e8f5e0;color:var(--leaf);}
+.status-pending{background:#fff8e1;color:#f59e0b;}
+.status-processing{background:#e3f2fd;color:var(--blue);}
+
+/* ─── VENDORS PAGE ─── */
+.vendors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+
+/* ─── AUTH ─── */
+.auth-wrap{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr;}
+.auth-left{background:var(--forest);display:flex;flex-direction:column;justify-content:center;padding:4rem;position:relative;overflow:hidden;}
+.auth-left::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;border:1px solid rgba(139,195,74,.08);top:-150px;right:-150px;}
+.auth-left-title{font-size:2.5rem;font-weight:800;color:#fff;margin-bottom:.8rem;letter-spacing:-.02em;}
+.auth-left-sub{font-size:1rem;color:rgba(255,255,255,.5);line-height:1.7;font-weight:300;max-width:360px;}
+.auth-right{display:flex;align-items:center;justify-content:center;padding:4rem 3rem;background:var(--cream);}
+.auth-card{width:100%;max-width:420px;}
+.auth-title{font-size:1.8rem;font-weight:800;color:var(--forest);margin-bottom:.4rem;}
+.auth-sub{font-size:.9rem;color:var(--muted);font-weight:300;margin-bottom:2rem;}
+.auth-divider{display:flex;align-items:center;gap:.8rem;margin:1.2rem 0;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.auth-divider span{font-size:.75rem;color:var(--muted);}
+.auth-switch{text-align:center;font-size:.85rem;color:var(--muted);margin-top:1.5rem;}
+.auth-switch a{color:var(--leaf);font-weight:600;cursor:pointer;}
+
+/* ─── ABOUT ─── */
+.about-hero{background:var(--forest);padding:5rem 2rem;text-align:center;position:relative;overflow:hidden;}
+.about-hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;border:1px solid rgba(139,195,74,.07);top:-200px;left:50%;transform:translateX(-50%);}
+.mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2rem;}
+.team-card{text-align:center;background:#fff;border-radius:18px;padding:1.5rem;border:1.5px solid var(--border);}
+.team-avatar{width:70px;height:70px;border-radius:50%;margin:0 auto .8rem;display:flex;align-items:center;justify-content:center;font-size:2rem;}
+.team-name{font-family:'Geist',sans-serif;font-size:.95rem;font-weight:700;color:var(--forest);}
+.team-role{font-size:.78rem;color:var(--muted);}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;background:var(--forest);border-radius:20px;padding:2.5rem;}
+.impact-num{font-family:'Geist',sans-serif;font-size:2rem;font-weight:800;color:var(--lime);display:block;}
+.impact-label{font-size:.82rem;color:rgba(255,255,255,.5);}
+
+/* ─── CONTACT ─── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.contact-info-card{background:var(--forest);border-radius:20px;padding:2.5rem;color:#fff;}
+.contact-info-title{font-size:1.6rem;font-weight:800;margin-bottom:.8rem;}
+.contact-info-sub{font-size:.9rem;color:rgba(255,255,255,.5);line-height:1.7;font-weight:300;margin-bottom:2rem;}
+.contact-item{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:1.2rem;}
+.contact-icon{width:38px;height:38px;background:rgba(139,195,74,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.contact-item-title{font-family:'Geist',sans-serif;font-size:.88rem;font-weight:700;color:#fff;margin-bottom:.15rem;}
+.contact-item-val{font-size:.82rem;color:rgba(255,255,255,.5);font-weight:300;}
+
+/* ─── FAQ ─── */
+.faq-item{background:#fff;border-radius:14px;border:1.5px solid var(--border);margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-item.open{border-color:var(--leaf);}
+.faq-q{padding:1.2rem 1.5rem;font-family:'Geist',sans-serif;font-size:.95rem;font-weight:700;color:var(--forest);cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.faq-chevron{transition:transform .3s;font-size:.8rem;color:var(--muted);}
+.faq-item.open .faq-chevron{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-a-inner{padding:0 1.5rem 1.2rem;font-size:.88rem;color:var(--muted);line-height:1.7;font-weight:300;}
+
+/* ─── VENDOR REGISTRATION ─── */
+.vreg-wrap{max-width:700px;margin:0 auto;padding:3rem 2rem;}
+.vreg-steps{display:flex;margin-bottom:3rem;}
+.vreg-step{flex:1;text-align:center;position:relative;}
+.vreg-step::after{content:'';position:absolute;top:14px;left:50%;width:100%;height:2px;background:var(--border);}
+.vreg-step:last-child::after{display:none;}
+.vreg-step-dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:#fff;margin:0 auto .5rem;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--muted);position:relative;z-index:1;}
+.vreg-step.done .vreg-step-dot{background:var(--lime);border-color:var(--lime);color:var(--forest);}
+.vreg-step.active .vreg-step-dot{background:var(--forest);border-color:var(--forest);color:#fff;}
+.vreg-step-label{font-size:.7rem;color:var(--muted);font-family:'Geist',sans-serif;font-weight:700;}
+.vreg-step.active .vreg-step-label{color:var(--forest);}
+
+/* ─── NOTIFICATION DOT ─── */
+.notif-dot{width:8px;height:8px;background:var(--red);border-radius:50%;display:inline-block;}
+
+/* ─── WISHLIST GRID ─── */
+.wishlist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+
+/* ─── SEARCH BAR ─── */
+.search-bar{display:flex;gap:.5rem;background:#fff;border-radius:100px;border:1.5px solid var(--border);padding:.4rem .4rem .4rem 1.2rem;transition:border-color .2s;max-width:420px;}
+.search-bar:focus-within{border-color:var(--leaf);}
+.search-bar input{flex:1;border:none;outline:none;font-size:.88rem;background:transparent;}
+.search-bar button{background:var(--forest);color:#fff;border:none;padding:.5rem 1rem;border-radius:100px;font-family:'Geist',sans-serif;font-size:.8rem;font-weight:700;transition:background .2s;}
+.search-bar button:hover{background:var(--leaf);}
+
+/* ─── GRID LAYOUTS ─── */
+.products-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;}
+.products-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .cat-grid{grid-template-columns:repeat(3,1fr);}
+  .products-grid-4{grid-template-columns:repeat(2,1fr);}
+  .pd-grid{grid-template-columns:1fr;}
+  .checkout-grid{grid-template-columns:1fr;}
+  .account-grid{grid-template-columns:1fr;}
+  .account-sidebar{position:static;}
+  .vendors-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  .impact-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-grid{grid-template-columns:1fr;}
+  .auth-wrap{grid-template-columns:1fr;}
+  .auth-left{display:none;}
+}
+@media(max-width:700px){
+  nav .nav-links{display:none;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .products-grid-4,.products-grid-3,.vendors-grid,.why-grid,.mission-grid,.wishlist-grid{grid-template-columns:1fr;}
+  .cart-drawer{width:100%;}
+  .footer-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-left{padding:3rem 1.5rem;}
+  .page-wrap{padding:2rem 1rem;}
+}
+</style>
+<!-- ═══ FIREBASE SDK ═══ -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import {
+    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail,
+    GoogleAuthProvider, signInWithPopup
+  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  import {
+    getFirestore, collection, addDoc, getDocs, query, where,
+    orderBy, serverTimestamp, doc, setDoc, getDoc
+  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDKjcPAkl1CPYYibgEIvYA3xHA2gSCuzmE",
+    authDomain: "greenhaat-78999.firebaseapp.com",
+    projectId: "greenhaat-78999",
+    storageBucket: "greenhaat-78999.firebasestorage.app",
+    messagingSenderId: "501674370666",
+    appId: "1:501674370666:web:fa7275be1bf0ceeeda4c13"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const googleProvider = new GoogleAuthProvider();
+
+  window._fbAuth = auth;
+  window._fbDb = db;
+
+  // ── Auth functions ──
+  window.fbSignup = async (email, password, displayName) => {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(cred.user, { displayName });
+    await setDoc(doc(db, "users", cred.user.uid), {
+      name: displayName, email, uid: cred.user.uid,
+      createdAt: serverTimestamp()
+    });
+    return cred.user;
+  };
+
+  window.fbLogin = async (email, password) => {
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    return cred.user;
+  };
+
+  window.fbGoogleLogin = async () => {
+    const cred = await signInWithPopup(auth, googleProvider);
+    await setDoc(doc(db, "users", cred.user.uid), {
+      name: cred.user.displayName, email: cred.user.email, uid: cred.user.uid,
+      createdAt: serverTimestamp()
+    }, { merge: true });
+    return cred.user;
+  };
+
+  window.fbLogout = async () => await signOut(auth);
+
+  window.fbResetPassword = async (email) => await sendPasswordResetEmail(auth, email);
+
+  // ── Firestore: save order ──
+  window.fbSaveVendorApp = async (data) => {
+    await addDoc(collection(db, 'vendorApps'), { ...data, createdAt: serverTimestamp() });
+  };
+
+  window.fbSaveSubscriber = async (email) => {
+    await addDoc(collection(db, 'subscribers'), { email, createdAt: serverTimestamp() });
+  };
+
+  window.fbSaveContact = async (data) => {
+    await addDoc(collection(db, 'contacts'), { ...data, createdAt: serverTimestamp() });
+  };
+
+  window.fbSaveOrder = async (orderData) => {
+    const user = auth.currentUser;
+    const docRef = await addDoc(collection(db, "orders"), {
+      ...orderData,
+      userId: user ? user.uid : "guest",
+      userEmail: user ? user.email : orderData.email,
+      createdAt: serverTimestamp()
+    });
+    return docRef.id;
+  };
+
+  // ── Firestore: get user's orders ──
+  window.fbGetMyOrders = async () => {
+    const user = auth.currentUser;
+    if (!user) return [];
+    const q = query(collection(db, "orders"), where("userId", "==", user.uid), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ firestoreId: d.id, ...d.data() }));
+  };
+
+  // ── Auth state listener ──
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      state.user = {
+        name:  user.displayName || user.email.split('@')[0],
+        email: user.email,
+        uid:   user.uid,
+        phone: ''
+      };
+      localStorage.setItem('gh_user', JSON.stringify(state.user));
+    } else {
+      state.user = null;
+      localStorage.removeItem('gh_user');
+    }
+    if (typeof updateBadges === 'function') updateBadges();
+    if (state.currentPage === 'account' && !user) {
+      if (typeof navigate === 'function') navigate('login');
+    }
+  });
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="navigate('home')">
+    <span class="logo-dot"></span>GreenHaat
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="navigate('products')" id="nav-products">Products</a></li>
+    <li><a onclick="navigate('vendors')" id="nav-vendors">Vendors</a></li>
+    <li><a onclick="navigate('about')" id="nav-about">About</a></li>
+    <li><a onclick="navigate('contact')" id="nav-contact">Contact</a></li>
+    <li><a onclick="navigate('faq')" id="nav-faq">FAQ</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" onclick="navigate('wishlist')" title="Wishlist">
+      ❤️
+      <span class="nav-badge" id="wishCount">0</span>
+    </button>
+    <button class="nav-icon-btn" onclick="openCart()" title="Cart">
+      🛒
+      <span class="nav-badge" id="cartCount">0</span>
+    </button>
+    <button class="btn-nav-login" id="loginBtn" onclick="navigate('login')">Login</button>
+    <button class="btn-nav-vendor" onclick="navigate('vendor-register')">Sell on GreenHaat</button>
+  </div>
+</nav>
+
+<!-- APP -->
+<div id="app"></div>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <div class="drawer-title">Your Cart 🛒</div>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div id="cartFooterEl"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER (rendered separately) -->
+<div id="footer"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+const state = {
+  cart: [],
+  wishlist: [],
+  user: null,
+  currentPage: 'home',
+  orders: [],
+  vendorRegStep: 1,
+};
+
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
+const PRODUCTS = [
+  {id:1,name:'Bamboo Cutlery Set (5 pcs)',price:320,emoji:'🎋',cat:'kitchen',vendor:'EcoRoots BD',vendorId:1,loc:'Dhaka',badge:'pop',tags:['Bamboo','Reusable','Zero Waste'],rating:4.8,reviews:124,desc:'A complete set of 5 premium bamboo utensils — fork, knife, spoon, chopsticks, and straw. Naturally antibacterial, lightweight, and 100% biodegradable. Comes in a cotton carry pouch.'},
+  {id:2,name:'Charcoal Shampoo Bar',price:180,emoji:'🧴',cat:'personal',vendor:'NaturGlow',vendorId:2,loc:'Chittagong',badge:'new',tags:['Zero Waste','Vegan','Sulfate-Free'],rating:4.6,reviews:87,desc:'Activated charcoal shampoo bar that deep cleanses and detoxifies. Replaces 2-3 plastic bottles. Suitable for all hair types. No SLS, no parabens.'},
+  {id:3,name:'Seed Paper Notebook A5',price:250,emoji:'📓',cat:'stationery',vendor:'GreenPages',vendorId:3,loc:'Dhaka',badge:null,tags:['Plantable','Recycled','Handmade'],rating:4.7,reviews:56,desc:'100% recycled paper notebook embedded with wildflower seeds. When finished, plant the cover in soil and watch flowers grow. 120 pages, dotted grid.'},
+  {id:4,name:'Stainless Steel Bottle 750ml',price:480,oldPrice:600,emoji:'🥤',cat:'kitchen',vendor:'PureBottle BD',vendorId:4,loc:'Sylhet',badge:'sale',tags:['BPA Free','Insulated','24hr Cold'],rating:4.9,reviews:203,desc:'Double-wall vacuum insulated stainless steel bottle. Keeps drinks cold 24 hours, hot 12 hours. Wide mouth, leak-proof lid. Comes in 5 colors.'},
+  {id:5,name:'Soy Wax Candle Set',price:390,emoji:'🕯️',cat:'home',vendor:'WildWick',vendorId:5,loc:'Rajshahi',badge:null,tags:['Natural','Handmade','Vegan'],rating:4.5,reviews:41,desc:'Set of 3 hand-poured soy wax candles in terracotta jars. Scented with eucalyptus, lavender, and lemongrass. Burns 40+ hours each. Reusable jars.'},
+  {id:6,name:'Jute Shopping Bag (Pack of 3)',price:220,emoji:'🛍️',cat:'kitchen',vendor:'JuteCraft BD',vendorId:6,loc:'Khulna',badge:'new',tags:['Local Jute','Reusable','Handwoven'],rating:4.7,reviews:96,desc:'Handwoven jute bags from Khulna artisans. Each bag holds 8kg. Machine washable, biodegradable, and incredibly durable. Supports rural weavers.'},
+  {id:7,name:'Bamboo Toothbrush (4 pack)',price:160,emoji:'🪥',cat:'personal',vendor:'NaturGlow',vendorId:2,loc:'Chittagong',badge:null,tags:['Biodegradable','Charcoal Bristle'],rating:4.6,reviews:178,desc:'Bamboo handle with charcoal-infused nylon bristles for deep cleaning. BPA-free, biodegradable handle. Each brush lasts 3 months. Compostable packaging.'},
+  {id:8,name:'Organic Cotton Tee — Unisex',price:650,emoji:'👕',cat:'fashion',vendor:'OrganicThreads',vendorId:7,loc:'Dhaka',badge:'pop',tags:['100% Organic','GOTS Certified','Fair Trade'],rating:4.8,reviews:62,desc:'Soft, breathable 180gsm organic cotton t-shirt. GOTS certified. Fair trade stitched in Dhaka. Available in 6 sizes, 8 earthy colors.'},
+  {id:9,name:'Beeswax Food Wraps (Set of 4)',price:280,emoji:'🍯',cat:'kitchen',vendor:'EcoRoots BD',vendorId:1,loc:'Dhaka',badge:null,tags:['Beeswax','Reusable','Antibacterial'],rating:4.7,reviews:73,desc:'Natural beeswax-coated cotton wraps in 4 sizes. Mold around any container using hand warmth. Washable, reusable up to 1 year. Replaces cling film.'},
+  {id:10,name:'Coconut Shell Bowls (Set of 2)',price:340,emoji:'🥥',cat:'home',vendor:'WildWick',vendorId:5,loc:'Rajshahi',badge:null,tags:['Natural','Handcrafted','Unique'],rating:4.4,reviews:38,desc:'Handpolished coconut shell bowls, each naturally unique. Food-safe lacquer finish. Perfect for smoothies, snacks, or decor. Sustainably sourced.'},
+  {id:11,name:'Cork Yoga Mat',price:1200,emoji:'🧘',cat:'home',vendor:'GreenPages',vendorId:3,loc:'Dhaka',badge:'new',tags:['Cork','Non-slip','Antimicrobial'],rating:4.9,reviews:29,desc:'5mm natural cork top layer on rubber base. Self-cleaning, naturally non-slip when wet. 183×61cm. No toxic chemicals, no PVC. Perfect for hot yoga.'},
+  {id:12,name:'Linen Tote Bag',price:290,emoji:'👜',cat:'fashion',vendor:'OrganicThreads',vendorId:7,loc:'Dhaka',badge:null,tags:['Linen','Natural Dye','Durable'],rating:4.6,reviews:54,desc:'Heavy-duty linen tote with natural dye prints by Bangladeshi artists. 40cm wide, long handles. Unbleached, undyed lining. Perfect for markets.'},
+];
+
+const VENDORS = [
+  {id:1,name:'EcoRoots BD',emoji:'🌱',loc:'Dhaka',tags:['Kitchen','Household'],rating:4.9,products:18,sales:1240,since:'2022',about:'Pioneering eco-friendly kitchen and household products made from natural Bangladeshi materials.',bg:'rgba(139,195,74,.12)'},
+  {id:2,name:'NaturGlow',emoji:'✨',loc:'Chittagong',tags:['Personal Care','Beauty'],rating:4.7,products:14,sales:890,since:'2023',about:'Natural and vegan personal care products crafted with care in Chittagong port city.',bg:'rgba(255,183,77,.12)'},
+  {id:3,name:'GreenPages',emoji:'📗',loc:'Dhaka',tags:['Stationery','Yoga'],rating:4.8,products:9,sales:420,since:'2023',about:'Eco-stationery and sustainable lifestyle products for conscious consumers.',bg:'rgba(129,212,250,.12)'},
+  {id:4,name:'PureBottle BD',emoji:'💧',loc:'Sylhet',tags:['Drinkware','Kitchen'],rating:4.9,products:7,sales:1680,since:'2022',about:'Premium reusable drinkware that eliminates single-use plastic one bottle at a time.',bg:'rgba(100,181,246,.12)'},
+  {id:5,name:'WildWick',emoji:'🕯️',loc:'Rajshahi',tags:['Home','Décor'],rating:4.5,products:11,sales:340,since:'2024',about:'Handcrafted natural home décor from Rajshahi — candles, bowls, and artisan accents.',bg:'rgba(206,147,216,.12)'},
+  {id:6,name:'JuteCraft BD',emoji:'🌾',loc:'Khulna',tags:['Bags','Accessories'],rating:4.7,products:12,sales:760,since:'2022',about:'Empowering Khulna weavers through handcrafted jute products exported globally.',bg:'rgba(174,213,129,.12)'},
+  {id:7,name:'OrganicThreads',emoji:'🧵',loc:'Dhaka',tags:['Fashion','Apparel'],rating:4.8,products:16,sales:580,since:'2023',about:'GOTS certified organic apparel designed by Bangladeshi artists, stitched locally.',bg:'rgba(255,204,128,.12)'},
+];
+
+const FAQS = [
+  {q:'What makes a product eligible for GreenHaat?',a:'Every product must meet at least 2 of our 5 criteria: made from natural/recycled materials, reduces plastic use, biodegradable/compostable, locally made, or ethically produced. Our team manually reviews each submission.'},
+  {q:'How do I become a vendor on GreenHaat?',a:'Click "Sell on GreenHaat" and fill out the registration form. We\'ll verify your products within 48 hours. There\'s no upfront fee — we only take 8% commission per sale.'},
+  {q:'What payment methods are accepted?',a:'We accept bKash, Nagad, Rocket, all major debit/credit cards, and Cash on Delivery (Dhaka metro only for COD).'},
+  {q:'What is your return policy?',a:'We offer a 7-day hassle-free return policy. If you\'re not satisfied, contact us within 7 days of delivery. We\'ll arrange pickup and issue a full refund or exchange.'},
+  {q:'How long does delivery take?',a:'Dhaka: 1-2 business days. Chittagong, Sylhet, Rajshahi: 2-4 business days. Other districts: 3-5 business days. Free shipping on orders above ৳500.'},
+  {q:'Are your vendors verified?',a:'Yes. All vendors go through identity verification, product testing, and a sustainability audit before their first listing goes live. Ratings are from real verified purchases.'},
+  {q:'Do you offer bulk or corporate orders?',a:'Yes! We offer bulk pricing for businesses and NGOs. Contact vendor@greenhaat.com.bd with your requirements and we\'ll get back within 24 hours.'},
+  {q:'Is packaging eco-friendly?',a:'Absolutely. All orders are shipped in recycled kraft paper boxes with biodegradable cornstarch filler. We never use plastic bubble wrap or styrofoam.'},
+];
+
+// ═══════════════════════════════════════════════════════════
+// ROUTER
+// ═══════════════════════════════════════════════════════════
+function navigate(page, data={}) {
+  state.currentPage = page;
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el = document.getElementById('nav-'+page);
+  if(el) el.classList.add('active');
+  render(page, data);
+}
+
+function render(page, data={}) {
+  const app = document.getElementById('app');
+  app.style.animation = 'none';
+  app.offsetHeight;
+  app.style.animation = '';
+  switch(page) {
+    case 'home': app.innerHTML = renderHome(); break;
+    case 'products': app.innerHTML = renderProducts(data); break;
+    case 'product-detail': app.innerHTML = renderProductDetail(data.id); break;
+    case 'cart': app.innerHTML = renderCartPage(); break;
+    case 'checkout': app.innerHTML = renderCheckout(); break;
+    case 'order-confirm': app.innerHTML = renderOrderConfirm(data); break;
+    case 'vendors': app.innerHTML = renderVendors(); break;
+    case 'vendor-detail': app.innerHTML = renderVendorDetail(data.id); break;
+    case 'vendor-register': app.innerHTML = renderVendorRegister(); break;
+    case 'login': app.innerHTML = renderLogin(); break;
+    case 'signup': app.innerHTML = renderSignup(); break;
+    case 'account': app.innerHTML = renderAccount(data.tab||'orders'); break;
+    case 'wishlist': app.innerHTML = renderWishlist(); break;
+    case 'about': app.innerHTML = renderAbout(); break;
+    case 'contact': app.innerHTML = renderContact(); break;
+    case 'faq': app.innerHTML = renderFAQ(); break;
+    default: app.innerHTML = render404(); break;
+  }
+  attachBehaviors(page, data);
+  renderCartDrawer();
+  updateBadges();
+  renderFooter();
+}
+
+// ═══════════════════════════════════════════════════════════
+// CART
+// ═══════════════════════════════════════════════════════════
+function addToCart(id, qty=1) {
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  const ex = state.cart.find(x=>x.id===id);
+  if(ex) ex.qty+=qty; else state.cart.push({...p,qty});
+  localStorage.setItem('gh_cart', JSON.stringify(state.cart));
+  updateBadges();
+  renderCartDrawer();
+  showToast(`✅ ${p.name} added to cart!`);
+}
+
+function removeFromCart(id) {
+  state.cart = state.cart.filter(x=>x.id!==id);
+  renderCartDrawer();
+  updateBadges();
+  if(state.currentPage==='cart') render('cart');
+}
+
+function changeCartQty(id, delta) {
+  const item = state.cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) removeFromCart(id);
+  else { renderCartDrawer(); updateBadges(); }
+  if(state.currentPage==='cart') render('cart');
+}
+
+function cartTotal() { return state.cart.reduce((s,i)=>s+i.price*i.qty,0); }
+function cartCount() { return state.cart.reduce((s,i)=>s+i.qty,0); }
+
+function openCart() { document.getElementById('cartOverlay').classList.add('open'); document.getElementById('cartDrawer').classList.add('open'); }
+function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); document.getElementById('cartDrawer').classList.remove('open'); }
+
+function renderCartDrawer() {
+  const body = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooterEl');
+  if(!body) return;
+  if(state.cart.length===0) {
+    body.innerHTML = `<div class="cart-empty"><span class="cart-empty-icon">🌿</span><p>Your cart is empty.<br>Add some eco-friendly goodness!</p><button class="btn btn-dark btn-sm" onclick="closeCart();navigate('products')">Shop Now</button></div>`;
+    footer.innerHTML = '';
+    return;
+  }
+  body.innerHTML = state.cart.map(item=>`
+    <div class="cart-item">
+      <div class="ci-img">${item.emoji}</div>
+      <div class="ci-details">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">৳ ${item.price.toLocaleString()}</div>
+        <div class="ci-qty">
+          <button class="qty-btn" onclick="changeCartQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeCartQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="ci-remove" onclick="removeFromCart(${item.id})">✕</button>
+    </div>`).join('');
+  const sub = cartTotal();
+  const ship = sub>=500?0:60;
+  footer.innerHTML = `
+    <div class="drawer-footer">
+      <div class="cart-total-row"><span>Subtotal</span><span>৳ ${sub.toLocaleString()}</span></div>
+      <div class="cart-total-row"><span>Shipping</span><span>${ship===0?'<span style="color:var(--leaf)">Free</span>':'৳ '+ship}</span></div>
+      <div class="cart-grand"><span>Total</span><span>৳ ${(sub+ship).toLocaleString()}</span></div>
+      <button class="btn btn-primary btn-full" onclick="closeCart();navigate('cart')">View Cart</button>
+      <button class="btn btn-dark btn-full" style="margin-top:.5rem" onclick="closeCart();navigate('checkout')">Checkout →</button>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// WISHLIST
+// ═══════════════════════════════════════════════════════════
+function toggleWishlist(id) {
+  const idx = state.wishlist.indexOf(id);
+  if(idx===-1) { state.wishlist.push(id); showToast('❤️ Added to wishlist!'); }
+  else { state.wishlist.splice(idx,1); showToast('💔 Removed from wishlist'); }
+  updateBadges();
+  document.querySelectorAll(`[data-wish="${id}"]`).forEach(b=>b.textContent=state.wishlist.includes(id)?'❤️':'🤍');
+}
+function isWished(id) { return state.wishlist.includes(id); }
+
+// ═══════════════════════════════════════════════════════════
+// UI HELPERS
+// ═══════════════════════════════════════════════════════════
+function updateBadges() {
+  document.getElementById('cartCount').textContent = cartCount();
+  document.getElementById('wishCount').textContent = state.wishlist.length;
+  const btn = document.getElementById('loginBtn');
+  if(btn) btn.textContent = state.user ? `👤 ${state.user.name.split(' ')[0]}` : 'Login';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function productCard(p) {
+  const wished = isWished(p.id);
+  const bg = ['#e8f5e0,#c8e6c9','#fff3e0,#ffe0b2','#e3f2fd,#bbdefb','#fce4ec,#f8bbd9','#f3e5f5,#e1bee7','#e8f5e0,#dcedc8','#fff8e1,#ffecb3','#e0f7fa,#b2ebf2','#fff9c4,#fff59d','#ffccbc,#ffab91','#e8eaf6,#c5cae9','#fafafa,#f5f5f5'][p.id%12];
+  const badgeHtml = p.badge ? `<span class="product-badge badge-${p.badge==='pop'?'pop':p.badge==='new'?'new':'sale'}">${p.badge==='pop'?'Popular':p.badge==='new'?'New':'-20%'}</span>` : '';
+  return `
+    <div class="product-card" onclick="navigate('product-detail',{id:${p.id}})">
+      <div class="product-img" style="background:linear-gradient(135deg,${bg})">
+        ${badgeHtml}
+        <button class="wish-btn" data-wish="${p.id}" onclick="event.stopPropagation();toggleWishlist(${p.id})">${wished?'❤️':'🤍'}</button>
+        ${p.emoji}
+      </div>
+      <div class="product-info">
+        <div class="product-vendor" onclick="event.stopPropagation();navigate('vendor-detail',{id:${p.vendorId}})">${p.vendor} · ${p.loc}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-tags">${p.tags.slice(0,2).map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+        <div class="product-footer">
+          <div>
+            <span class="product-price">৳ ${p.price.toLocaleString()}</span>
+            ${p.oldPrice?`<span class="product-price-old">৳ ${p.oldPrice}</span>`:''}
+          </div>
+          <button class="add-btn" onclick="event.stopPropagation();addToCart(${p.id})">Add +</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderFooter() {
+  document.getElementById('footer').innerHTML = `
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span style="color:var(--lime)">Green</span>Haat</div>
+        <div class="footer-tagline">Bangladesh's conscious marketplace for eco-friendly and plastic-alternative products. Shop green, live better.</div>
+        <div class="footer-socials">
+          <div class="soc-btn">📘</div><div class="soc-btn">📸</div><div class="soc-btn">🐦</div><div class="soc-btn">▶️</div>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Shop</h5><ul class="footer-links">
+        <li><a onclick="navigate('products')">All Products</a></li>
+        <li><a onclick="navigate('products',{cat:'kitchen'})">Kitchen & Home</a></li>
+        <li><a onclick="navigate('products',{cat:'personal'})">Personal Care</a></li>
+        <li><a onclick="navigate('products',{cat:'fashion'})">Eco Fashion</a></li>
+        <li><a onclick="navigate('products',{cat:'stationery'})">Stationery</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Vendors</h5><ul class="footer-links">
+        <li><a onclick="navigate('vendor-register')">Sell on GreenHaat</a></li>
+        <li><a onclick="navigate('vendors')">Browse Vendors</a></li>
+        <li><a onclick="navigate('faq')">Vendor FAQ</a></li>
+        <li><a onclick="navigate('contact')">Contact Us</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Help</h5><ul class="footer-links">
+        <li><a onclick="navigate('about')">About Us</a></li>
+        <li><a onclick="navigate('contact')">Contact</a></li>
+        <li><a onclick="navigate('faq')">FAQ</a></li>
+        <li><a onclick="navigate('account',{tab:'orders'})">Track Order</a></li>
+        <li><a onclick="navigate('faq')">Returns Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 GreenHaat. Made with 💚 in Bangladesh.</div>
+      <div class="footer-badges">
+        <span class="f-badge">🔒 SSL Secured</span>
+        <span class="f-badge">📱 bKash / Nagad</span>
+        <span class="f-badge">🌱 Eco Packaging</span>
+        <span class="f-badge">↩️ 7-Day Returns</span>
+      </div>
+    </div>
+  </footer>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// HOME PAGE
+// ═══════════════════════════════════════════════════════════
+function renderHome() {
+  const featured = PRODUCTS.slice(0,8);
+  const topVendors = VENDORS.slice(0,4);
+  return `
+  <section class="hero">
+    <div class="hero-bg"></div><div class="hero-glow"></div>
+    <div class="hero-left">
+      <div class="hero-tag">🌿 Bangladesh's First Eco Marketplace</div>
+      <h1 class="hero-title">Shop <em>Green,</em><br>Live Better</h1>
+      <p class="hero-sub">From eco-friendly households to plastic-free alternatives — every product on GreenHaat is vetted, sustainable, and sourced from conscious Bangladeshi vendors.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary btn-lg" onclick="navigate('products')">Explore Products →</button>
+        <button class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,.25)" onclick="navigate('vendor-register')">Become a Vendor</button>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-num">120+</span><span class="stat-label">Eco Products</span></div>
+        <div><span class="stat-num">35</span><span class="stat-label">Verified Vendors</span></div>
+        <div><span class="stat-num">1,800+</span><span class="stat-label">Happy Customers</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-cards">
+        <div class="hc hc-main"><span class="hc-em">🎋</span><div class="hc-n">Bamboo Cutlery Set</div><div class="hc-v">by EcoRoots BD</div><div class="hc-p">৳ 320</div></div>
+        <div class="hc hc-s1"><span class="hc-em-sm">🧴</span><div class="hc-n-sm">Shampoo Bar</div><div class="hc-p-sm">৳ 180</div></div>
+        <div class="hc hc-s2"><span class="hc-em-sm">📓</span><div class="hc-n-sm">Seed Notebook</div><div class="hc-p-sm">৳ 250</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-inner">
+      <span>🌿 Plastic Free Living</span><span class="mdot">✦</span><span>♻️ Verified Vendors</span><span class="mdot">✦</span><span>🇧🇩 Made in Bangladesh</span><span class="mdot">✦</span><span>🌍 Zero Waste</span><span class="mdot">✦</span><span>🎋 Bamboo Alternatives</span><span class="mdot">✦</span><span>🌱 Organic & Natural</span><span class="mdot">✦</span><span>📦 Eco Packaging</span><span class="mdot">✦</span><span>💚 Climate Conscious</span><span class="mdot">✦</span>
+      <span>🌿 Plastic Free Living</span><span class="mdot">✦</span><span>♻️ Verified Vendors</span><span class="mdot">✦</span><span>🇧🇩 Made in Bangladesh</span><span class="mdot">✦</span><span>🌍 Zero Waste</span><span class="mdot">✦</span><span>🎋 Bamboo Alternatives</span><span class="mdot">✦</span><span>🌱 Organic & Natural</span><span class="mdot">✦</span><span>📦 Eco Packaging</span><span class="mdot">✦</span><span>💚 Climate Conscious</span><span class="mdot">✦</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div style="background:#fff;padding:.5rem 0">
+  <div class="page-wrap" style="padding-top:3rem;padding-bottom:3rem">
+    <div class="sec-header">
+      <div><div class="sec-label">Browse by Type</div><h2 class="sec-title">Shop by Category</h2></div>
+      <a class="view-all" onclick="navigate('products')">All categories →</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card active" onclick="navigate('products')"><span class="cat-icon">🌿</span><div class="cat-name">All Products</div><div class="cat-count">120+ items</div></div>
+      <div class="cat-card" onclick="navigate('products',{cat:'kitchen'})"><span class="cat-icon">🍳</span><div class="cat-name">Kitchen</div><div class="cat-count">34 items</div></div>
+      <div class="cat-card" onclick="navigate('products',{cat:'personal'})"><span class="cat-icon">🧴</span><div class="cat-name">Personal Care</div><div class="cat-count">28 items</div></div>
+      <div class="cat-card" onclick="navigate('products',{cat:'stationery'})"><span class="cat-icon">📓</span><div class="cat-name">Stationery</div><div class="cat-count">19 items</div></div>
+      <div class="cat-card" onclick="navigate('products',{cat:'home'})"><span class="cat-icon">🏡</span><div class="cat-name">Home & Living</div><div class="cat-count">22 items</div></div>
+      <div class="cat-card" onclick="navigate('products',{cat:'fashion'})"><span class="cat-icon">👕</span><div class="cat-name">Eco Fashion</div><div class="cat-count">17 items</div></div>
+    </div>
+  </div></div>
+
+  <!-- FEATURED PRODUCTS -->
+  <div class="page-wrap">
+    <div class="sec-header">
+      <div><div class="sec-label">Featured Listings</div><h2 class="sec-title">Trending Products</h2><p class="sec-sub">Handpicked from our best vendors across Bangladesh.</p></div>
+      <a class="view-all" onclick="navigate('products')">View all →</a>
+    </div>
+    <div class="products-grid-4">${featured.map(productCard).join('')}</div>
+  </div>
+
+  <!-- VENDOR SECTION -->
+  <div style="background:var(--forest);padding:5rem 2rem;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;">
+      <div>
+        <div class="sec-label">For Sellers</div>
+        <h2 class="sec-title" style="color:#fff">Sell Your Eco Products on GreenHaat</h2>
+        <p class="sec-sub">Join Bangladesh's fastest growing green marketplace. Zero upfront cost. Start listing in 24 hours.</p>
+        <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:.9rem">
+          <div style="display:flex;gap:.8rem;align-items:flex-start"><div style="width:38px;height:38px;background:rgba(139,195,74,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">🚀</div><div><div style="font-family:Geist;font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.15rem">Quick Onboarding</div><div style="font-size:.82rem;color:rgba(255,255,255,.45);font-weight:300">Set up your store in under 30 minutes.</div></div></div>
+          <div style="display:flex;gap:.8rem;align-items:flex-start"><div style="width:38px;height:38px;background:rgba(139,195,74,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">📊</div><div><div style="font-family:Geist;font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.15rem">Vendor Dashboard</div><div style="font-size:.82rem;color:rgba(255,255,255,.45);font-weight:300">Real-time sales, orders and inventory.</div></div></div>
+          <div style="display:flex;gap:.8rem;align-items:flex-start"><div style="width:38px;height:38px;background:rgba(139,195,74,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">💸</div><div><div style="font-family:Geist;font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.15rem">Only 8% Commission</div><div style="font-size:.82rem;color:rgba(255,255,255,.45);font-weight:300">No monthly fees. You keep what you earn.</div></div></div>
+        </div>
+        <div style="margin-top:2rem;display:flex;gap:.8rem">
+          <button class="btn btn-primary" onclick="navigate('vendor-register')">Apply as Vendor →</button>
+          <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.25)" onclick="navigate('vendors')">Meet Our Vendors</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        ${topVendors.map(v=>`
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.3rem;cursor:pointer;transition:background .2s" onclick="navigate('vendor-detail',{id:${v.id}})" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+          <div style="width:42px;height:42px;border-radius:12px;background:${v.bg};display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.8rem">${v.emoji}</div>
+          <div style="font-family:Geist;font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.15rem">${v.name}</div>
+          <div style="font-size:.72rem;color:rgba(255,255,255,.38);margin-bottom:.7rem">📍 ${v.loc}</div>
+          <div style="display:flex;gap:.8rem">
+            <div><span style="font-family:Geist;font-size:.95rem;font-weight:800;color:var(--lime);display:block">${v.products}</span><span style="font-size:.68rem;color:rgba(255,255,255,.35)">Products</span></div>
+            <div><span style="font-family:Geist;font-size:.95rem;font-weight:800;color:var(--lime);display:block">${v.rating}★</span><span style="font-size:.68rem;color:rgba(255,255,255,.35)">Rating</span></div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <div class="page-wrap">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div class="sec-label" style="justify-content:center;display:flex">Our Promise</div>
+      <h2 class="sec-title">Why Choose GreenHaat?</h2>
+    </div>
+    <div class="why-grid">
+      ${[['✅','Verified Eco Products','Every product is manually reviewed. No greenwashing — only genuinely sustainable items make the cut.'],['🇧🇩','Support Local Vendors','All vendors are Bangladesh-based. Your purchase directly supports local entrepreneurs and artisans.'],['📦','Plastic-Free Delivery','We use only recycled paper packaging and biodegradable materials. No unnecessary plastic ever.'],['💳','Secure Payments','Pay via bKash, Nagad, card, or cash on delivery. Safe, fast checkout with full buyer protection.'],['🌍','Track Your Impact','Every order shows how much plastic you helped avoid. Watch your environmental impact grow.'],['🔄','Hassle-Free Returns','Easy 7-day returns. Our support team responds within 4 hours, every day.']].map(([i,t,d])=>`<div class="why-card"><div class="why-icon">${i}</div><div class="why-title">${t}</div><div class="why-desc">${d}</div></div>`).join('')}
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div style="background:var(--sand);padding:4rem 2rem">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap">
+      <div><h2 style="font-family:Geist;font-size:1.8rem;font-weight:800;color:var(--forest);margin-bottom:.4rem">Stay Ahead of the Green Wave 🌿</h2><p style="font-size:.9rem;color:var(--muted);font-weight:300">New products, vendor spotlights, and eco tips — weekly in your inbox.</p></div>
+      <div style="display:flex;gap:.5rem">
+        <input id="nlEmail" type="email" placeholder="your@email.com" class="form-input" style="width:260px;border-radius:100px">
+        <button class="btn btn-primary" onclick="doSubscribe()">Subscribe →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// PRODUCTS PAGE
+// ═══════════════════════════════════════════════════════════
+function renderProducts(data={}) {
+  const activeCat = data.cat || 'all';
+  const filtered = activeCat==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===activeCat);
+  const cats = [
+    {id:'all',label:'All Products',icon:'🌿'},
+    {id:'kitchen',label:'Kitchen',icon:'🍳'},
+    {id:'personal',label:'Personal Care',icon:'🧴'},
+    {id:'stationery',label:'Stationery',icon:'📓'},
+    {id:'home',label:'Home & Living',icon:'🏡'},
+    {id:'fashion',label:'Fashion',icon:'👕'},
+  ];
+  return `
+  <div class="page-wrap">
+    <div class="breadcrumb"><a onclick="navigate('home')">Home</a> › <span>Products</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
+      <div><h1 class="sec-title">${activeCat==='all'?'All Products':cats.find(c=>c.id===activeCat)?.label||activeCat}</h1><p style="color:var(--muted);font-size:.9rem">${filtered.length} products found</p></div>
+      <div class="search-bar"><input type="text" placeholder="Search eco products..." id="prodSearch"><button onclick="doSearch()">Search</button></div>
+    </div>
+    <div class="filter-chips">
+      ${cats.map(c=>`<div class="chip${activeCat===c.id?' active':''}" onclick="navigate('products',{cat:'${c.id}'})">${c.icon} ${c.label}</div>`).join('')}
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:1.5rem">
+      <select class="form-input form-select" style="width:180px;padding:.5rem 2rem .5rem 1rem" id="sortSelect" onchange="sortProducts()">
+        <option value="default">Sort by: Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+    <div class="products-grid-4" id="prodGrid">${filtered.map(productCard).join('')}</div>
+    <div class="pagination">
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">→</button>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// PRODUCT DETAIL
+// ═══════════════════════════════════════════════════════════
+function renderProductDetail(id) {
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return '<div class="page-wrap"><h2>Product not found</h2></div>';
+  const v = VENDORS.find(x=>x.id===p.vendorId);
+  const related = PRODUCTS.filter(x=>x.cat===p.cat && x.id!==p.id).slice(0,4);
+  const bgs = ['#e8f5e0,#c8e6c9','#fff3e0,#ffe0b2','#e3f2fd,#bbdefb','#fce4ec,#f8bbd9','#f3e5f5,#e1bee7','#e8f5e0,#dcedc8','#fff8e1,#ffecb3','#e0f7fa,#b2ebf2','#fff9c4,#fff59d','#ffccbc,#ffab91','#e8eaf6,#c5cae9','#fafafa,#f5f5f5'];
+  const bg = bgs[p.id%12];
+  const stars = '★'.repeat(Math.floor(p.rating))+'☆'.repeat(5-Math.floor(p.rating));
+  const reviews = [
+    {author:'Farhana Islam',date:'Feb 2025',rating:5,text:'Absolutely love this product! The quality is amazing and I feel good knowing I\'m making a sustainable choice. Will definitely buy again.'},
+    {author:'Rafiq Hassan',date:'Jan 2025',rating:4,text:'Good quality, fast delivery. The packaging was minimal and eco-friendly too. Would recommend to friends.'},
+    {author:'Nadia Ahmed',date:'Dec 2024',rating:5,text:'This is exactly what I was looking for. No plastic, great quality, and supporting a local vendor. 10/10!'},
+  ];
+  return `
+  <div class="page-wrap">
+    <div class="breadcrumb">
+      <a onclick="navigate('home')">Home</a> ›
+      <a onclick="navigate('products',{cat:'${p.cat}'})">Products</a> ›
+      <a onclick="navigate('products',{cat:'${p.cat}'})">${{kitchen:'Kitchen',personal:'Personal Care',stationery:'Stationery',home:'Home',fashion:'Fashion'}[p.cat]}</a> ›
+      <span>${p.name}</span>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-img-main" style="background:linear-gradient(135deg,${bg})">${p.emoji}</div>
+        <div class="pd-thumbs">
+          ${[p.emoji,'📦','🌿','✨'].map((e,i)=>`<div class="pd-thumb${i===0?' active':''}">${e}</div>`).join('')}
+        </div>
+      </div>
+      <div class="pd-info">
+        <div class="pd-vendor-link" onclick="navigate('vendor-detail',{id:${p.vendorId}})">${p.vendor} · ${p.loc} ↗</div>
+        <h1 class="pd-title">${p.name}</h1>
+        <div class="pd-rating">
+          <span class="stars">${stars}</span>
+          <span class="rating-text">${p.rating} (${p.reviews} reviews)</span>
+        </div>
+        <div class="pd-price">৳ ${p.price.toLocaleString()}${p.oldPrice?`<span class="pd-price-old">৳ ${p.oldPrice}</span>`:''}</div>
+        <p class="pd-desc">${p.desc}</p>
+        <div class="pd-tags">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+        <div class="pd-qty">
+          <span class="pd-qty-label">Quantity:</span>
+          <div class="pd-qty-ctrl">
+            <button class="pd-qty-btn" id="pdQtyDec">−</button>
+            <span class="pd-qty-num" id="pdQtyNum">1</span>
+            <button class="pd-qty-btn" id="pdQtyInc">+</button>
+          </div>
+        </div>
+        <div class="pd-actions">
+          <button class="btn btn-dark btn-lg" id="pdAddBtn" onclick="addToCart(${p.id}, parseInt(document.getElementById('pdQtyNum').textContent))">Add to Cart 🛒</button>
+          <button class="btn btn-outline" onclick="toggleWishlist(${p.id})" data-wish="${p.id}">${isWished(p.id)?'❤️ Wishlisted':'🤍 Wishlist'}</button>
+        </div>
+        <div class="pd-meta">
+          <div class="pd-meta-item"><strong>Vendor:</strong> <a style="color:var(--leaf);cursor:pointer" onclick="navigate('vendor-detail',{id:${p.vendorId}})">${p.vendor}</a></div>
+          <div class="pd-meta-item"><strong>Category:</strong> ${{kitchen:'Kitchen',personal:'Personal Care',stationery:'Stationery',home:'Home & Living',fashion:'Eco Fashion'}[p.cat]}</div>
+          <div class="pd-meta-item"><strong>Shipping:</strong> ${p.price>=500?'<span style="color:var(--leaf)">Free Shipping</span>':'৳ 60 flat rate'}</div>
+          <div class="pd-meta-item"><strong>Returns:</strong> 7-day hassle-free return policy</div>
+          <div class="pd-meta-item"><strong>Delivery:</strong> Dhaka 1-2 days, Others 3-5 days</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="pd-tabs">
+      <button class="pd-tab active" id="tab-reviews" onclick="switchTab('reviews')">Reviews (${p.reviews})</button>
+      <button class="pd-tab" id="tab-details" onclick="switchTab('details')">Product Details</button>
+      <button class="pd-tab" id="tab-shipping" onclick="switchTab('shipping')">Shipping & Returns</button>
+    </div>
+
+    <div id="tab-content-reviews">
+      ${reviews.map(r=>`
+      <div class="review-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div class="review-author">${r.author}</div><div class="review-date">${r.date}</div></div>
+          <div class="stars">${'★'.repeat(r.rating)}</div>
+        </div>
+        <div class="review-text">${r.text}</div>
+      </div>`).join('')}
+      ${state.user?`
+      <div style="background:var(--cream);border-radius:14px;padding:1.5rem;border:1.5px solid var(--border)">
+        <h4 style="font-family:Geist;font-size:.95rem;font-weight:700;color:var(--forest);margin-bottom:1rem">Write a Review</h4>
+        <div class="form-group"><label class="form-label">Your Rating</label>
+          <div style="font-size:1.5rem;cursor:pointer" id="reviewStars">☆☆☆☆☆</div></div>
+        <div class="form-group"><textarea class="form-input form-textarea" placeholder="Share your experience with this product..."></textarea></div>
+        <button class="btn btn-dark btn-sm" onclick="submitReview()">Submit Review</button>
+      </div>`:
+      `<div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:.88rem"><a style="color:var(--leaf);font-weight:600;cursor:pointer" onclick="navigate('login')">Login</a> to write a review</div>`}
+    </div>
+    <div id="tab-content-details" style="display:none">
+      <div style="background:#fff;border-radius:14px;padding:1.5rem;border:1.5px solid var(--border)">
+        <h4 style="font-family:Geist;font-size:.95rem;font-weight:700;color:var(--forest);margin-bottom:1rem">Product Specifications</h4>
+        <table style="width:100%;border-collapse:collapse;font-size:.88rem">
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:.7rem 0;color:var(--muted);width:180px;font-weight:500">Material</td><td style="color:var(--text)">${p.tags.join(', ')}</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:.7rem 0;color:var(--muted)">Vendor</td><td>${p.vendor}, ${p.loc}</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:.7rem 0;color:var(--muted)">Category</td><td>${p.cat}</td></tr>
+          <tr><td style="padding:.7rem 0;color:var(--muted)">Sustainability</td><td style="color:var(--leaf)">✅ GreenHaat Verified</td></tr>
+        </table>
+      </div>
+    </div>
+    <div id="tab-content-shipping" style="display:none">
+      <div style="background:#fff;border-radius:14px;padding:1.5rem;border:1.5px solid var(--border)">
+        <h4 style="font-family:Geist;font-size:.95rem;font-weight:700;color:var(--forest);margin-bottom:1rem">Shipping Information</h4>
+        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1rem">🚚 Dhaka Metro: 1-2 business days | Chittagong, Sylhet: 2-4 days | Other districts: 3-5 days<br>📦 Free shipping on orders above ৳500<br>♻️ All orders packed in recycled paper — zero plastic</p>
+        <h4 style="font-family:Geist;font-size:.95rem;font-weight:700;color:var(--forest);margin:1.2rem 0 .8rem">Returns Policy</h4>
+        <p style="font-size:.88rem;color:var(--muted);line-height:1.7">7-day hassle-free returns. Product must be unused and in original packaging. Contact us at support@greenhaat.com.bd or use the account dashboard to initiate a return.</p>
+      </div>
+    </div>
+
+    <!-- RELATED -->
+    ${related.length?`
+    <div style="margin-top:3rem">
+      <h3 style="font-family:Geist;font-size:1.4rem;font-weight:800;color:var(--forest);margin-bottom:1.5rem">You Might Also Like</h3>
+      <div class="products-grid-4">${related.map(productCard).join('')}</div>
+    </div>`:''}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// CART PAGE
+// ═══════════════════════════════════════════════════════════
+function renderCartPage() {
+  if(state.cart.length===0) return `
+    <div class="page-wrap" style="text-align:center;padding:5rem 2rem">
+      <div style="font-size:5rem;margin-bottom:1.5rem">🛒</div>
+      <h2 style="font-family:Geist;font-size:1.8rem;font-weight:800;color:var(--forest);margin-bottom:.8rem">Your Cart is Empty</h2>
+      <p style="color:var(--muted);margin-bottom:2rem;font-weight:300">Looks like you haven't added anything yet.</p>
+      <button class="btn btn-dark btn-lg" onclick="navigate('products')">Start Shopping →</button>
+    </div>`;
+  const sub = cartTotal(), ship = sub>=500?0:60, total = sub+ship;
+  return `
+  <div class="page-wrap">
+    <div class="breadcrumb"><a onclick="navigate('home')">Home</a> › <span>Cart</span></div>
+    <h1 class="sec-title" style="margin-bottom:2rem">Your Cart (${cartCount()} items)</h1>
+    <div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:2rem;align-items:start">
+      <div>
+        ${state.cart.map(item=>`
+        <div style="background:#fff;border-radius:16px;border:1.5px solid var(--border);padding:1.2rem;display:flex;gap:1rem;margin-bottom:1rem;align-items:center">
+          <div style="width:80px;height:80px;border-radius:12px;background:var(--tag);display:flex;align-items:center;justify-content:center;font-size:2.5rem;flex-shrink:0;cursor:pointer" onclick="navigate('product-detail',{id:${item.id}})">${item.emoji}</div>
+          <div style="flex:1">
+            <div style="font-family:Geist;font-size:.95rem;font-weight:700;color:var(--forest);cursor:pointer" onclick="navigate('product-detail',{id:${item.id}})">${item.name}</div>
+            <div style="font-size:.75rem;color:var(--leaf);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin:.2rem 0">${item.vendor}</div>
+            <div style="display:flex;align-items:center;gap:.5rem;margin-top:.5rem">
+              <div class="pd-qty-ctrl" style="scale:.85;transform-origin:left">
+                <button class="pd-qty-btn" onclick="changeCartQty(${item.id},-1)">−</button>
+                <span class="pd-qty-num">${item.qty}</span>
+                <button class="pd-qty-btn" onclick="changeCartQty(${item.id},1)">+</button>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-family:Geist;font-size:1rem;font-weight:800;color:var(--forest)">৳ ${(item.price*item.qty).toLocaleString()}</div>
+            <div style="font-size:.75rem;color:var(--muted)">৳ ${item.price} each</div>
+            <button style="font-size:.75rem;color:var(--red);background:none;border:none;margin-top:.4rem;cursor:pointer;font-family:Geist;font-weight:600" onclick="removeFromCart(${item.id})">Remove</button>
+          </div>
+        </div>`).join('')}
+        <div style="display:flex;gap:.8rem;margin-top:1rem">
+          <button class="btn btn-ghost btn-sm" onclick="navigate('products')" style="color:var(--muted)">← Continue Shopping</button>
+          <button class="btn btn-outline btn-sm" onclick="clearCart()">Clear Cart</button>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:18px;border:1.5px solid var(--border);padding:1.8rem;position:sticky;top:80px">
+        <h3 style="font-family:Geist;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:1.2rem">Order Summary</h3>
+        <div style="font-size:.85rem">
+          ${state.cart.map(i=>`<div style="display:flex;justify-content:space-between;margin-bottom:.5rem;color:var(--muted)"><span>${i.name} ×${i.qty}</span><span>৳ ${(i.price*i.qty).toLocaleString()}</span></div>`).join('')}
+        </div>
+        <div style="border-top:1px solid var(--border);margin-top:.8rem;padding-top:.8rem">
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:.5rem"><span>Subtotal</span><span>৳ ${sub.toLocaleString()}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:.5rem"><span>Shipping</span><span>${ship===0?'<span style="color:var(--leaf)">Free</span>':'৳ '+ship}</span></div>
+          ${sub<500?`<div style="font-size:.72rem;color:var(--leaf);margin-bottom:.5rem">Add ৳${500-sub} more for free shipping!</div>`:''}
+          <div style="display:flex;justify-content:space-between;font-family:Geist;font-size:1.1rem;font-weight:800;color:var(--forest);padding-top:.8rem;border-top:1.5px solid var(--border);margin-top:.5rem"><span>Total</span><span>৳ ${total.toLocaleString()}</span></div>
+        </div>
+        <div style="margin-top:.8rem">
+          <input type="text" class="form-input" placeholder="Promo code" style="margin-bottom:.5rem">
+          <button class="btn btn-outline btn-sm btn-full" onclick="showToast('🎉 Promo code applied!')">Apply Code</button>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" style="margin-top:1rem" onclick="navigate('checkout')">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function clearCart() { state.cart=[]; updateBadges(); renderCartDrawer(); render('cart'); showToast('🗑️ Cart cleared'); }
+
+// ═══════════════════════════════════════════════════════════
+// CHECKOUT
+// ═══════════════════════════════════════════════════════════
+function renderCheckout() {
+  if(state.cart.length===0) { navigate('cart'); return ''; }
+  const sub = cartTotal(), ship = sub>=500?0:60, total = sub+ship;
+  return `
+  <div class="page-wrap">
+    <div class="breadcrumb"><a onclick="navigate('home')">Home</a> › <a onclick="navigate('cart')">Cart</a> › <span>Checkout</span></div>
+    <h1 class="sec-title" style="margin-bottom:2rem">Checkout</h1>
+    <div class="checkout-grid">
+      <div>
+        <div class="checkout-section">
+          <div class="checkout-section-title">📦 Delivery Information</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name</label><input class="form-input" id="co_fname" placeholder="Rafiq" value="${state.user?.name?.split(' ')[0]||''}"></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" id="co_lname" placeholder="Hassan" value="${state.user?.name?.split(' ')[1]||''}"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" id="co_phone" placeholder="+880 1XXXXXXXXX"></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="co_email" type="email" placeholder="you@email.com" value="${state.user?.email||''}"></div>
+          <div class="form-group"><label class="form-label">Delivery Address</label><textarea class="form-input form-textarea" id="co_addr" placeholder="House/Road, Area, City" style="min-height:80px"></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">District</label>
+              <select class="form-input form-select" id="co_district">
+                <option>Dhaka</option><option>Chittagong</option><option>Sylhet</option><option>Rajshahi</option><option>Khulna</option><option>Barishal</option><option>Mymensingh</option><option>Rangpur</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Postal Code</label><input class="form-input" id="co_postal" placeholder="1212"></div>
+          </div>
+        </div>
+
+        <div class="checkout-section">
+          <div class="checkout-section-title">💳 Payment Method</div>
+          ${[['📱','bKash','Pay securely via bKash mobile banking'],['💰','Nagad','Fast and easy Nagad mobile payment'],['💳','Card','Visa, Mastercard, or local debit card'],['🏠','Cash on Delivery','Pay when your order arrives (Dhaka only)']].map(([icon,name,desc])=>`
+          <div class="payment-option" onclick="selectPayment(this,'${name}')" data-payment="${name}">
+            <span class="payment-icon">${icon}</span>
+            <div><div class="payment-name">${name}</div><div class="payment-desc">${desc}</div></div>
+          </div>`).join('')}
+          <div id="bkashInput" style="display:none;margin-top:.8rem;padding:1rem;background:var(--tag);border-radius:12px">
+            <div class="form-group" style="margin-bottom:0"><label class="form-label">bKash/Nagad Number</label><input class="form-input" placeholder="+880 1XXXXXXXXX"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-summary-card">
+        <div class="os-title">Order Summary</div>
+        ${state.cart.map(i=>`<div class="os-item"><span>${i.emoji} ${i.name} ×${i.qty}</span><span>৳ ${(i.price*i.qty).toLocaleString()}</span></div>`).join('')}
+        <div class="os-item"><span>Subtotal</span><span>৳ ${sub.toLocaleString()}</span></div>
+        <div class="os-item"><span>Shipping</span><span>${ship===0?'Free':'৳ '+ship}</span></div>
+        <div class="os-total"><span>Total</span><span>৳ ${total.toLocaleString()}</span></div>
+        <div style="background:var(--tag);border-radius:12px;padding:1rem;margin-top:1rem;font-size:.82rem;color:var(--leaf);font-weight:600">
+          🌿 Your order will be packed in 100% recycled, plastic-free packaging.
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" id="placeOrderBtn" style="margin-top:1.2rem" onclick="placeOrder()">Place Order ৳ ${total.toLocaleString()} →</button>
+        <div style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:.8rem">🔒 Secured by SSL encryption</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// ORDER CONFIRM
+// ═══════════════════════════════════════════════════════════
+function renderOrderConfirm(data) {
+  const orderId = data.orderId || '#GH-001';
+  const total = data.total || 0;
+  return `
+  <div class="confirm-wrap">
+    <span class="confirm-icon">🎉</span>
+    <h1 class="confirm-title">Order Confirmed!</h1>
+    <p class="confirm-sub">Thank you for choosing GreenHaat. Your eco-friendly order is confirmed and being prepared with love. You'll receive an SMS confirmation shortly.</p>
+    <div class="order-card">
+      <div class="order-card-title">Order Details</div>
+      <div class="order-detail-row"><span>Order ID</span><strong>${orderId}</strong></div>
+      <div class="order-detail-row"><span>Total Paid</span><strong>৳ ${total.toLocaleString()}</strong></div>
+      <div class="order-detail-row"><span>Estimated Delivery</span><strong>1-3 Business Days</strong></div>
+      <div class="order-detail-row"><span>Packaging</span><strong style="color:var(--leaf)">🌿 Plastic-Free</strong></div>
+    </div>
+    <div class="order-card">
+      <div class="order-card-title">Order Progress</div>
+      <div class="order-track">
+        <div class="track-step"><div class="track-dot done">✓</div><div class="track-label">Confirmed</div></div>
+        <div class="track-step"><div class="track-dot active">⚙</div><div class="track-label">Processing</div></div>
+        <div class="track-step"><div class="track-dot">🚚</div><div class="track-label">Shipped</div></div>
+        <div class="track-step"><div class="track-dot">📦</div><div class="track-label">Delivered</div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center">
+      <button class="btn btn-dark" onclick="navigate('account',{tab:'orders'})">Track My Order</button>
+      <button class="btn btn-outline" onclick="navigate('products')">Continue Shopping</button>
+    </div>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:1.5rem;font-weight:300">Questions? Email us at support@greenhaat.com.bd</p>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// VENDORS PAGE
+// ═══════════════════════════════════════════════════════════
+function renderVendors() {
+  return `
+  <div class="page-wrap">
+    <div class="breadcrumb"><a onclick="navigate('home')">Home</a> › <span>Vendors</span></div>
+    <div class="sec-header">
+      <div><div class="sec-label">Our Sellers</div><h1 class="sec-title">Verified Green Vendors</h1><p class="sec-sub">Meet the passionate Bangladeshi businesses behind every product.</p></div>
+      <button class="btn btn-primary" onclick="navigate('vendor-register')">Become a Vendor →</button>
+    </div>
+    <div class="filter-chips" style="margin-bottom:2rem">
+      ${['All','Kitchen','Personal Care','Home','Fashion','Stationery'].map((c,i)=>`<div class="chip${i===0?' active':''}">${c}</div>`).join('')}
+    </div>
+    <div class="vendors-grid">
+      ${VENDORS.map(v=>`
+      <div class="vendor-card-ui" onclick="navigate('vendor-detail',{id:${v.id}})">
+        <div class="vc-avatar" style="background:${v.bg}">${v.emoji}</div>
+        <div class="vc-name">${v.name}</div>
+        <div class="vc-loc">📍 ${v.loc} · Since ${v.since}</div>
+        <div class="vc-tags">${v.tags.map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+        <p style="font-size:.8rem;color:var(--muted);line-height:1.6;font-weight:300;margin-bottom:.9rem">${v.about}</p>
+        <div class="vc-stat">
+          <div><span class="vcs-n">${v.products}</span><span class="vcs-l">Products</span></div>
+          <div><span class="vcs-n">${v.rating}★</span><span class="vcs-l">Rating</span></div>
+          <div><span class="vcs-n">${v.sales.toLocaleString()}</span><span class="vcs-l">Sales</span></div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// VENDOR DETAIL
+// ═══════════════════════════════════════════════════════════
+function renderVendorDetail(id) {
+  const v = VENDORS.find(x=>x.id===id);
+  if(!v) return '<div class="page-wrap"><h2>Vendor not found</h2></div>';
+  const vProducts = PRODUCTS.filter(p=>p.vendorId===id);
+  return `
+  <div style="background:var(--forest);padding:4rem 2rem;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;pointer-events:none"><div style="position:absolute;width:500px;height:500px;border-radius:50%;border:1px solid rgba(139,195,74,.07);top:-200px;right:-100px"></div></div>
+    <div style="max-width:1200px;margin:0 auto;position:relative;z-index:1">
+      <div class="breadcrumb" style="color:rgba(255,255,255,.45)"><a style="color:rgba(255,255,255,.45)" onclick="navigate('home')">Home</a> › <a style="color:rgba(255,255,255,.45)" onclick="navigate('vendors')">Vendors</a> › <span style="color:#fff">${v.name}</span></div>
+      <div style="display:flex;gap:2rem;align-items:center;margin-top:1.5rem;flex-wrap:wrap">
+        <div style="width:80px;height:80px;border-radius:20px;background:${v.bg};display:flex;align-items:center;justify-content:center;font-size:2.5rem;border:1px solid rgba(255,255,255,.15)">${v.emoji}</div>
+        <div style="flex:1">
+          <h1 style="font-family:Geist;font-size:2rem;font-weight:800;color:#fff;margin-bottom:.3rem">${v.name}</h1>
+          <div style="font-size:.85rem;color:rgba(255,255,255,.5)">📍 ${v.loc} · Selling since ${v.since} · ✅ GreenHaat Verified</div>
+        </div>
+        <div style="display:flex;gap:2rem">
+          <div style="text-align:center"><span style="font-family:Geist;font-size:1.6rem;font-weight:800;color:var(--lime);display:block">${v.products}</span><span style="font-size:.75rem;color:rgba(255,255,255,.4)">Products</span></div>
+          <div style="text-align:center"><span style="font-family:Geist;font-size:1.6rem;font-weight:800;color:var(--lime);display:block">${v.rating}★</span><span style="font-size:.75rem;color:rgba(255,255,255,.4)">Rating</span></div>
+          <div style="text-align:center"><span style="font-family:Geist;font-size:1.6rem;font-weight:800;color:var(--lime);display:block">${v.sales.toLocaleString()}</span><span style="font-size:.75rem;color:rgba(255,255,255,.4)">Sales</span></div>
+        </div>
+      </div>
+      <p style="font-size:.95rem;color:rgba(255,255,255,.55);line-height:1.7;font-weight:300;max-width:600px;margin-top:1.2rem">${v.about}</p>
+    </div>
+  </div>
+  <div class="page-wrap">
+    <div class="sec-header" style="margin-top:1rem">
+      <div><h2 class="sec-title">Products by ${v.name}</h2><p class="sec-sub">${vProducts.length} products listed</p></div>
+    </div>
+    ${vProducts.length ? `<div class="products-grid-4">${vProducts.map(productCard).join('')}</div>` :
+      `<div style="text-align:center;padding:3rem;color:var(--muted)">No products listed yet from this vendor.</div>`}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// VENDOR REGISTER
+// ═══════════════════════════════════════════════════════════
+function renderVendorRegister() {
+  const step = state.vendorRegStep;
+  return `
+  <div class="vreg-wrap">
+    <div class="breadcrumb"><a onclick="navigate('home')">Home</a> › <span>Vendor Registration</span></div>
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div class="sec-label" style="justify-content:center;display:flex">Join Our Marketplace</div>
+      <h1 class="sec-title">Become a GreenHaat Vendor</h1>
+      <p class="sec-sub" style="margin:0 auto;max-width:480px">Zero upfront cost. 8% commission only on sales. Start selling eco-friendly products to conscious Bangladeshi customers.</p>
+    </div>
+    <div class="vreg-steps">
+      ${['Business Info','Products','Verification','Done'].map((s,i)=>`
+      <div class="vreg-step${step>i+1?' done':step===i+1?' active':''}">
+        <div class="vreg-step-dot">${step>i+1?'✓':i+1}</div>
+        <div class="vreg-step-label">${s}</div>
+      </div>`).join('')}
+    </div>
+
+    ${step===1?`
+    <div style="background:#fff;border-radius:20px;padding:2rem;border:1.5px solid var(--border)">
+      <h3 style="font-family:Geist;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:1.5rem">Step 1: Business Information</h3>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Business Name *</label><input class="form-input" id="vr_bname" placeholder="e.g. EcoRoots BD"></div>
+        <div class="form-group"><label class="form-label">Owner Name *</label><input class="form-input" id="vr_oname" placeholder="Your full name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Phone Number *</label><input class="form-input" id="vr_phone" placeholder="+880 1XXXXXXXXX"></div>
+        <div class="form-group"><label class="form-label">Email *</label><input class="form-input" id="vr_email" type="email" placeholder="business@email.com"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Business Location *</label>
+        <select class="form-input form-select" id="vr_loc"><option>Dhaka</option><option>Chittagong</option><option>Sylhet</option><option>Rajshahi</option><option>Khulna</option><option>Barishal</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Business Description *</label><textarea class="form-input form-textarea" id="vr_desc" placeholder="Tell us about your business and your eco-friendly products..."></textarea></div>
+      <div class="form-group"><label class="form-label">Website / Social Media (optional)</label><input class="form-input" id="vr_web" placeholder="facebook.com/yourbusiness or instagram.com/..."></div>
+      <button class="btn btn-dark btn-lg" onclick="vrStep(2)">Continue →</button>
+    </div>`:
+    step===2?`
+    <div style="background:#fff;border-radius:20px;padding:2rem;border:1.5px solid var(--border)">
+      <h3 style="font-family:Geist;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:1.5rem">Step 2: Product Categories</h3>
+      <div class="form-group"><label class="form-label">Primary Category *</label>
+        <select class="form-input form-select"><option>Kitchen & Household</option><option>Personal Care</option><option>Home & Living</option><option>Eco Fashion</option><option>Stationery</option><option>Food & Organic</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">How many products do you plan to list?</label>
+        <select class="form-input form-select"><option>1-5 products</option><option>6-20 products</option><option>20-50 products</option><option>50+ products</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Why are your products eco-friendly? *</label><textarea class="form-input form-textarea" placeholder="e.g. Made from recycled materials, biodegradable, reduces plastic waste, locally sourced..."></textarea></div>
+      <div class="form-group"><label class="form-label">Do you have any certifications?</label>
+        <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.3rem">
+          ${['GOTS (Organic Textile)','ISO 14001 (Environmental)','BSTI Certified','Fair Trade','None (but products are eco-friendly)'].map(c=>`<label style="display:flex;align-items:center;gap:.6rem;font-size:.87rem;cursor:pointer"><input type="checkbox" style="accent-color:var(--leaf)"> ${c}</label>`).join('')}
+        </div>
+      </div>
+      <div style="display:flex;gap:.8rem">
+        <button class="btn btn-outline" onclick="vrStep(1)">← Back</button>
+        <button class="btn btn-dark btn-lg" onclick="vrStep(3)">Continue →</button>
+      </div>
+    </div>`:
+    step===3?`
+    <div style="background:#fff;border-radius:20px;padding:2rem;border:1.5px solid var(--border)">
+      <h3 style="font-family:Geist;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:1.5rem">Step 3: Identity Verification</h3>
+      <div style="background:var(--tag);border-radius:12px;padding:1rem;margin-bottom:1.5rem;font-size:.85rem;color:var(--forest)">
+        🔒 Your documents are encrypted and stored securely. We only use them for vendor verification.
+      </div>
+      <div class="form-group"><label class="form-label">National ID / Passport Number *</label><input class="form-input" placeholder="NID or Passport number"></div>
+      <div class="form-group"><label class="form-label">Trade License Number (if available)</label><input class="form-input" placeholder="Trade license number"></div>
+      <div class="form-group"><label class="form-label">Payment Method for Payouts *</label>
+        <select class="form-input form-select"><option>bKash</option><option>Nagad</option><option>Bank Transfer</option><option>Rocket</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Account Number *</label><input class="form-input" placeholder="bKash/Nagad/Bank account number"></div>
+      <div class="form-group"><label class="form-label">Agree to Terms</label>
+        <label style="display:flex;align-items:flex-start;gap:.6rem;font-size:.85rem;cursor:pointer;margin-top:.3rem"><input type="checkbox" id="vrAgree" style="accent-color:var(--leaf);margin-top:3px"> I agree to GreenHaat's Vendor Terms of Service, including the 8% commission structure and eco-product verification requirements.</label>
+      </div>
+      <div style="display:flex;gap:.8rem">
+        <button class="btn btn-outline" onclick="vrStep(2)">← Back</button>
+        <button class="btn btn-primary btn-lg" onclick="vrSubmit()">Submit Application →</button>
+      </div>
+    </div>`:
+    `<div style="text-align:center;background:#fff;border-radius:20px;padding:3rem;border:1.5px solid var(--border)">
+      <span style="font-size:4rem;display:block;margin-bottom:1.2rem">🎉</span>
+      <h3 style="font-family:Geist;font-size:1.5rem;font-weight:800;color:var(--forest);margin-bottom:.6rem">Application Submitted!</h3>
+      <p style="color:var(--muted);font-weight:300;line-height:1.7;margin-bottom:2rem">Your vendor application is under review. Our team will verify your details and get back to you within <strong>48 hours</strong> via email and phone.</p>
+      <div style="background:var(--tag);border-radius:12px;padding:1.2rem;text-align:left;margin-bottom:2rem">
+        <div style="font-family:Geist;font-size:.85rem;font-weight:700;color:var(--forest);margin-bottom:.8rem">What happens next?</div>
+        ${['✅ Document verification (24-48 hrs)','📞 Quick onboarding call with our team','🏪 Store setup and first product listing','🚀 Go live on GreenHaat!'].map(s=>`<div style="font-size:.82rem;color:var(--muted);margin-bottom:.4rem">${s}</div>`).join('')}
+      </div>
+      <button class="btn btn-dark" onclick="navigate('home')">Back to Home</button>
+    </div>`}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════════
+function renderLogin() {
+  return `
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div style="position:relative;z-index:1">
+        <div style="font-family:Geist;font-size:1.3rem;font-weight:800;color:var(--lime);margin-bottom:2rem;display:flex;align-items:center;gap:.4rem"><span style="width:8px;height:8px;background:var(--lime);border-radius:50%"></span>GreenHaat</div>
+        <h2 class="auth-left-title">Welcome back to the green side 🌿</h2>
+        <p class="auth-left-sub">Login to track orders, manage your wishlist, and continue shopping sustainably.</p>
+        <div style="margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem">
+          ${['🛒 Track all your orders','❤️ Access your wishlist','⚡ Faster checkout','🎁 Exclusive member offers'].map(s=>`<div style="display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:rgba(255,255,255,.6);font-weight:300">${s}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h1 class="auth-title">Sign In</h1>
+        <p class="auth-sub">Don't have an account? <a onclick="navigate('signup')">Create one →</a></p>
+        <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" id="login_email" type="email" placeholder="you@email.com"></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="login_pass" type="password" placeholder="••••••••"></div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:1rem"><a style="font-size:.8rem;color:var(--leaf);cursor:pointer" onclick="doForgotPassword()">Forgot password?</a></div>
+        <button class="btn btn-dark btn-full btn-lg" id="loginSubmitBtn" onclick="doLogin()">Sign In</button>
+        <div id="loginError" style="display:none;font-size:.78rem;color:var(--red);margin:.6rem 0;padding:.5rem .75rem;background:#fef2f2;border-radius:8px;border:1px solid #fecaca;"></div>
+        <div class="auth-divider"><span>or continue with</span></div>
+        <button class="btn btn-outline btn-full" onclick="doGoogleLogin()">📧 Continue with Google</button>
+        <div class="auth-switch">New to GreenHaat? <a onclick="navigate('signup')">Create an account</a></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderSignup() {
+  return `
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div style="position:relative;z-index:1">
+        <div style="font-family:Geist;font-size:1.3rem;font-weight:800;color:var(--lime);margin-bottom:2rem">🌿 GreenHaat</div>
+        <h2 class="auth-left-title">Join the movement 🌱</h2>
+        <p class="auth-left-sub">Over 1,800 conscious consumers are already shopping sustainably on GreenHaat. Be part of the change.</p>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h1 class="auth-title">Create Account</h1>
+        <p class="auth-sub">Already have an account? <a onclick="navigate('login')">Sign in →</a></p>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" id="su_fname" placeholder="Rafiq"></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" id="su_lname" placeholder="Hassan"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="su_email" type="email" placeholder="you@email.com"></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="su_phone" placeholder="+880 1XXXXXXXXX"></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="su_pass" type="password" placeholder="Minimum 8 characters"></div>
+        <div class="form-group"><label style="display:flex;align-items:flex-start;gap:.6rem;font-size:.82rem;color:var(--muted);cursor:pointer"><input type="checkbox" id="su_agree" style="accent-color:var(--leaf);margin-top:2px"> I agree to GreenHaat's <a style="color:var(--leaf)">Terms of Service</a> and <a style="color:var(--leaf)">Privacy Policy</a></label></div>
+        <div id="signupError" style="display:none;font-size:.78rem;color:var(--red);margin-bottom:.8rem;padding:.5rem .75rem;background:#fef2f2;border-radius:8px;border:1px solid #fecaca;"></div>
+        <button class="btn btn-dark btn-full btn-lg" id="signupSubmitBtn" onclick="doSignup()">Create Account →</button>
+        <div class="auth-switch">Already a member? <a onclick="navigate('login')">Sign in</a></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// ACCOUNT
+// ═══════════════════════════════════════════════════════════
+function renderAccount(tab='orders') {
+  if(!state.user) { navigate('login'); return ''; }
+  const tabs = [
+    {id:'orders',icon:'📦',label:'My Orders'},
+    {id:'wishlist',icon:'❤️',label:'Wishlist'},
+    {id:'profile',icon:'👤',label:'Profile'},
+    {id:'addresses',icon:'📍',label:'Addresses'},
+    {id:'reviews',icon:'⭐',label:'My Reviews'},
+  ];
+  const sampleOrders = [
+    {id:'#GH-0042',date:'Mar 12, 2025',items:'Bamboo Cutlery, Shampoo Bar',total:500,status:'delivered'},
+    {id:'#GH-0039',date:'Feb 28, 2025',items:'Stainless Steel Bottle',total:480,status:'delivered'},
+    {id:'#GH-0051',date:'Mar 15, 2025',items:'Jute Bags, Soy Candle',total:610,status:'processing'},
+  ];
+  return `
+  <div class="page-wrap">
+    <div class="breadcrumb"><a onclick="navigate('home')">Home</a> › <span>My Account</span></div>
+    <div class="account-grid">
+      <div class="account-sidebar">
+        <div class="account-avatar">👤</div>
+        <div class="account-name">${state.user.name}</div>
+        <div class="account-email">${state.user.email}</div>
+        <ul class="account-menu">
+          ${tabs.map(t=>`<li><a class="${tab===t.id?'active':''}" onclick="navigate('account',{tab:'${t.id}'})">${t.icon} ${t.label}</a></li>`).join('')}
+          <li style="margin-top:1rem;border-top:1px solid var(--border);padding-top:.8rem"><a onclick="doLogout()" style="color:var(--red)">🚪 Sign Out</a></li>
+        </ul>
+      </div>
+      <div class="account-content">
+        ${tab==='orders'?`
+        <h2 style="font-family:Geist;font-size:1.1rem;font-weight:800;color:var(--forest);margin-bottom:1.3rem">My Orders</h2>
+        ${sampleOrders.map(o=>`
+        <div class="order-row" onclick="navigate('order-confirm',{orderId:'${o.id}',total:${o.total}})">
+          <div class="or-icon">📦</div>
+          <div class="or-details"><div class="or-id">${o.id}</div><div class="or-date">${o.date} · ${o.items}</div></div>
+          <div><div style="font-family:Geist;font-size:.95rem;font-weight:700;color:var(--forest);margin-bottom:.3rem">৳ ${o.total}</div><span class="or-status status-${o.status}">${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span></div>
+        </div>`).join('')}`:
+        tab==='wishlist'?`
+        <h2 style="font-family:Geist;font-size:1.1rem;font-weight:800;color:var(--forest);margin-bottom:1.3rem">My Wishlist</h2>
+        ${state.wishlist.length===0?'<p style="color:var(--muted);font-weight:300">No items in your wishlist yet. <a style="color:var(--leaf);cursor:pointer" onclick="navigate(\'products\')">Browse products →</a></p>':
+        `<div class="wishlist-grid">${state.wishlist.map(id=>productCard(PRODUCTS.find(p=>p.id===id))).join('')}</div>`}`:
+        tab==='profile'?`
+        <h2 style="font-family:Geist;font-size:1.1rem;font-weight:800;color:var(--forest);margin-bottom:1.3rem">Profile Settings</h2>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" value="${state.user.name.split(' ')[0]}"></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" value="${state.user.name.split(' ')[1]||''}"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" value="${state.user.email}"></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-input" placeholder="+880 1XXXXXXXXX"></div>
+        <div class="form-group"><label class="form-label">New Password</label><input class="form-input" type="password" placeholder="Leave blank to keep current"></div>
+        <button class="btn btn-dark" onclick="showToast('✅ Profile updated!')">Save Changes</button>`:
+        tab==='addresses'?`
+        <h2 style="font-family:Geist;font-size:1.1rem;font-weight:800;color:var(--forest);margin-bottom:1.3rem">Saved Addresses</h2>
+        <div style="border:1.5px dashed var(--border);border-radius:14px;padding:2rem;text-align:center;color:var(--muted);cursor:pointer;transition:border-color .2s" onclick="showToast('📍 Add address feature coming soon!')">
+          <div style="font-size:2rem;margin-bottom:.5rem">+</div>
+          <div style="font-size:.88rem">Add a new address</div>
+        </div>`:
+        `<h2 style="font-family:Geist;font-size:1.1rem;font-weight:800;color:var(--forest);margin-bottom:1.3rem">My Reviews</h2>
+        <p style="color:var(--muted);font-weight:300;font-size:.88rem">You haven't written any reviews yet. After receiving your order, you can review products from the Order details page.</p>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// WISHLIST PAGE
+// ═══════════════════════════════════════════════════════════
+function renderWishlist() {
+  const items = PRODUCTS.filter(p=>state.wishlist.includes(p.id));
+  return `
+  <div class="page-wrap">
+    <div class="breadcrumb"><a onclick="navigate('home')">Home</a> › <span>Wishlist</span></div>
+    <div class="sec-header">
+      <div><h1 class="sec-title">My Wishlist</h1><p class="sec-sub">${items.length} saved items</p></div>
+      ${items.length?`<button class="btn btn-outline btn-sm" onclick="addAllToCart()">Add All to Cart</button>`:''}
+    </div>
+    ${items.length===0?`
+    <div style="text-align:center;padding:4rem 2rem;color:var(--muted)">
+      <div style="font-size:4rem;margin-bottom:1rem">🤍</div>
+      <h3 style="font-family:Geist;font-size:1.3rem;font-weight:800;color:var(--forest);margin-bottom:.6rem">Nothing saved yet</h3>
+      <p style="font-weight:300;margin-bottom:1.5rem">Tap the ❤️ on any product to save it here.</p>
+      <button class="btn btn-dark" onclick="navigate('products')">Browse Products</button>
+    </div>`:
+    `<div class="products-grid-4">${items.map(productCard).join('')}</div>`}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// ABOUT
+// ═══════════════════════════════════════════════════════════
+function renderAbout() {
+  return `
+  <div class="about-hero">
+    <div style="position:relative;z-index:1;max-width:700px;margin:0 auto;text-align:center">
+      <div class="sec-label" style="justify-content:center;display:flex">Our Story</div>
+      <h1 style="font-family:Geist;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:#fff;margin-bottom:1rem;letter-spacing:-.02em">We Believe Every Purchase<br><em style="font-style:normal;color:var(--lime)">Is a Vote for the Planet</em></h1>
+      <p style="font-size:1rem;color:rgba(255,255,255,.55);line-height:1.75;font-weight:300">GreenHaat was born from a simple question: why is it so hard to find genuinely eco-friendly products in Bangladesh? We built the answer.</p>
+    </div>
+  </div>
+  <div class="page-wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem;align-items:center">
+      <div>
+        <div class="sec-label">Why We Exist</div>
+        <h2 class="sec-title">Connecting Conscious Consumers with Green Vendors</h2>
+        <p style="font-size:.95rem;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:1rem">Bangladesh produces millions of tons of plastic waste annually. Yet there are hundreds of incredible local businesses making sustainable alternatives — bamboo cutlery, jute bags, natural care products — who struggle to reach customers.</p>
+        <p style="font-size:.95rem;color:var(--muted);line-height:1.8;font-weight:300">GreenHaat bridges this gap. We verify vendors, educate consumers, and make eco-living accessible and affordable for every Bangladeshi household.</p>
+      </div>
+      <div style="background:var(--tag);border-radius:20px;padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+        ${[['2022','Founded in Dhaka'],['120+','Eco products listed'],['35','Verified vendors'],['1,800+','Orders delivered'],['0','Plastic in packaging'],['7','Districts served']].map(([n,l])=>`<div><span style="font-family:Geist;font-size:1.8rem;font-weight:800;color:var(--forest);display:block">${n}</span><span style="font-size:.8rem;color:var(--muted)">${l}</span></div>`).join('')}
+      </div>
+    </div>
+
+    <div style="margin-bottom:4rem">
+      <div class="sec-label">Our Values</div>
+      <h2 class="sec-title">What We Stand For</h2>
+      <div class="mission-grid">
+        ${[['🌿','Radical Transparency','Every product claim is verified. We publish our review criteria publicly. No greenwashing, ever.'],['🤝','Community First','We prioritize local vendors, especially from outside Dhaka. Rural producers deserve market access.'],['🌍','Climate Action','5% of platform revenue goes to tree planting and river cleanup initiatives across Bangladesh.']].map(([i,t,d])=>`<div class="why-card"><div class="why-icon">${i}</div><div class="why-title">${t}</div><div class="why-desc">${d}</div></div>`).join('')}
+      </div>
+    </div>
+
+    <div style="margin-bottom:4rem">
+      <div class="sec-label">The Team</div>
+      <h2 class="sec-title">Who's Behind GreenHaat</h2>
+      <div class="team-grid">
+        ${[['🧑','Privu Ahmed','Founder & CEO','Building sustainable marketplaces that uplift rural communities.'],['👩','Nadia Islam','Head of Vendor Relations','Onboarding and supporting eco vendors across Bangladesh.'],['🧑','Rafiq Hassan','Tech Lead','Building the platform one green feature at a time.'],['👩','Fariha Akter','Marketing','Spreading the green word across Bangladeshi communities.']].map(([a,n,r,d])=>`<div class="team-card"><div class="team-avatar" style="background:var(--tag)">${a}</div><div class="team-name">${n}</div><div class="team-role">${r}</div><p style="font-size:.75rem;color:var(--muted);margin-top:.4rem;font-weight:300">${d}</p></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="impact-grid">
+      ${[['1,200+','Plastic bottles avoided'],['340 kg','CO₂ offset through shipping'],['6','Rural vendor communities supported'],['100%','Plastic-free packaging']].map(([n,l])=>`<div style="text-align:center"><span class="impact-num">${n}</span><span class="impact-label">${l}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// CONTACT
+// ═══════════════════════════════════════════════════════════
+function renderContact() {
+  return `
+  <div class="page-wrap">
+    <div class="breadcrumb"><a onclick="navigate('home')">Home</a> › <span>Contact</span></div>
+    <div class="sec-header">
+      <div><div class="sec-label">Get in Touch</div><h1 class="sec-title">We'd Love to Hear From You</h1></div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div style="background:#fff;border-radius:20px;padding:2rem;border:1.5px solid var(--border)">
+          <h3 style="font-family:Geist;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:1.5rem">Send Us a Message</h3>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" placeholder="Rafiq Hassan"></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="you@email.com"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Subject</label>
+            <select class="form-input form-select">
+              <option>General Enquiry</option><option>Order Issue</option><option>Vendor Application</option><option>Partnership</option><option>Press & Media</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Message</label><textarea class="form-input form-textarea" placeholder="How can we help you?" style="min-height:130px"></textarea></div>
+          <button class="btn btn-dark btn-lg" onclick="submitContact()">Send Message →</button>
+        </div>
+      </div>
+      <div>
+        <div class="contact-info-card">
+          <h3 class="contact-info-title">Contact Info</h3>
+          <p class="contact-info-sub">Our team responds within 4 hours on business days. For urgent order issues, WhatsApp us directly.</p>
+          ${[['📧','Email','support@greenhaat.com.bd','General support & enquiries'],['📱','WhatsApp','01XXXXXXXXX','Order issues (fast response)'],['🏢','Office','Road 12, Dhanmondi, Dhaka-1209','Mon-Sat, 10am-7pm'],['📦','Vendors','vendor@greenhaat.com.bd','Seller applications & support']].map(([i,t,v,d])=>`
+          <div class="contact-item">
+            <div class="contact-icon">${i}</div>
+            <div><div class="contact-item-title">${t}</div><div style="color:rgba(255,255,255,.7);font-size:.85rem">${v}</div><div class="contact-item-val">${d}</div></div>
+          </div>`).join('')}
+        </div>
+        <div style="background:var(--tag);border-radius:16px;padding:1.5rem;margin-top:1rem">
+          <h4 style="font-family:Geist;font-size:.9rem;font-weight:700;color:var(--forest);margin-bottom:.8rem">⚡ Quick Links</h4>
+          ${[['Track my order','account',{tab:'orders'}],['Return a product','faq',{}],['Become a vendor','vendor-register',{}],['FAQ','faq',{}]].map(([l,p,d])=>`<div style="margin-bottom:.4rem"><a style="font-size:.85rem;color:var(--leaf);font-weight:600;cursor:pointer" onclick="navigate('${p}',${JSON.stringify(d)})">${l} →</a></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// FAQ
+// ═══════════════════════════════════════════════════════════
+function renderFAQ() {
+  return `
+  <div class="page-wrap">
+    <div class="breadcrumb"><a onclick="navigate('home')">Home</a> › <span>FAQ</span></div>
+    <div style="text-align:center;margin-bottom:3rem">
+      <div class="sec-label" style="justify-content:center;display:flex">Help Center</div>
+      <h1 class="sec-title">Frequently Asked Questions</h1>
+      <p class="sec-sub" style="margin:0 auto;max-width:480px">Find answers to the most common questions about GreenHaat.</p>
+    </div>
+    <div style="max-width:720px;margin:0 auto">
+      <div class="filter-chips" style="justify-content:center;margin-bottom:2rem">
+        ${['All','Shopping','Vendors','Payments','Delivery','Returns'].map((c,i)=>`<div class="chip${i===0?' active':''}">${c}</div>`).join('')}
+      </div>
+      ${FAQS.map((f,i)=>`
+      <div class="faq-item" id="faq-${i}">
+        <div class="faq-q" onclick="toggleFaq(${i})">${f.q}<span class="faq-chevron">▼</span></div>
+        <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
+      </div>`).join('')}
+    </div>
+    <div style="text-align:center;margin-top:3rem;padding:2rem;background:var(--tag);border-radius:18px">
+      <h3 style="font-family:Geist;font-size:1.1rem;font-weight:800;color:var(--forest);margin-bottom:.5rem">Still have questions?</h3>
+      <p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem;font-weight:300">Our support team is available Mon-Sat, 10am-7pm</p>
+      <button class="btn btn-dark" onclick="navigate('contact')">Contact Support →</button>
+    </div>
+  </div>`;
+}
+
+// 404
+function render404() { return `<div class="page-wrap" style="text-align:center;padding:5rem 2rem"><div style="font-size:5rem;margin-bottom:1rem">🌿</div><h2 style="font-family:Geist;font-size:2rem;font-weight:800;color:var(--forest);margin-bottom:.6rem">Page Not Found</h2><p style="color:var(--muted);margin-bottom:2rem">This page doesn't exist — but our products do!</p><button class="btn btn-dark" onclick="navigate('home')">Go Home</button></div>`; }
+
+// ═══════════════════════════════════════════════════════════
+// BEHAVIORS (event listeners per page)
+// ═══════════════════════════════════════════════════════════
+function attachBehaviors(page, data) {
+  if(page==='product-detail') {
+    let qty = 1;
+    const qtyEl = document.getElementById('pdQtyNum');
+    const dec = document.getElementById('pdQtyDec');
+    const inc = document.getElementById('pdQtyInc');
+    if(dec) dec.onclick = ()=>{ if(qty>1){qty--;qtyEl.textContent=qty;} };
+    if(inc) inc.onclick = ()=>{ qty++;qtyEl.textContent=qty; };
+
+    // Stars for review
+    const stars = document.getElementById('reviewStars');
+    if(stars) {
+      let rating = 0;
+      stars.onclick = e => {
+        const rect = stars.getBoundingClientRect();
+        const pct = (e.clientX - rect.left) / rect.width;
+        rating = Math.ceil(pct * 5);
+        stars.textContent = '★'.repeat(rating)+'☆'.repeat(5-rating);
+      };
+    }
+  }
+
+  if(page==='checkout') {
+    document.querySelectorAll('.payment-option').forEach(el=>{
+      el.onclick = ()=>{
+        document.querySelectorAll('.payment-option').forEach(e=>e.classList.remove('selected'));
+        el.classList.add('selected');
+        const bk = document.getElementById('bkashInput');
+        if(bk) bk.style.display = (el.dataset.payment==='bKash'||el.dataset.payment==='Nagad') ? 'block' : 'none';
+      };
+    });
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════════════
+function switchTab(tab) {
+  ['reviews','details','shipping'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active', t===tab);
+    document.getElementById('tab-content-'+t).style.display = t===tab?'block':'none';
+  });
+}
+
+function toggleFaq(i) {
+  const el = document.getElementById('faq-'+i);
+  el.classList.toggle('open');
+}
+
+async function doLogin() {
+  const email = document.getElementById('login_email')?.value?.trim();
+  const pass  = document.getElementById('login_pass')?.value;
+  const errEl = document.getElementById('loginError');
+  const btn   = document.getElementById('loginSubmitBtn');
+  if(!email||!pass) {
+    if(errEl){errEl.textContent='⚠️ Email ও password দিন';errEl.style.display='block';}
+    return;
+  }
+  if(btn){btn.textContent='Signing in...';btn.disabled=true;}
+  try {
+    await window.fbLogin(email, pass);
+    showToast('✅ Login সফল! স্বাগতম GreenHaat-এ 🌿');
+    navigate('account',{tab:'orders'});
+  } catch(err) {
+    if(btn){btn.textContent='Sign In';btn.disabled=false;}
+    const msgs = {
+      'auth/user-not-found':'❌ এই email-এ কোনো account নেই',
+      'auth/wrong-password':'❌ Password ভুল হয়েছে',
+      'auth/invalid-email':'❌ Email address সঠিক নয়',
+      'auth/invalid-credential':'❌ Email বা password ভুল হয়েছে',
+      'auth/too-many-requests':'⚠️ অনেকবার চেষ্টা। কিছুক্ষণ পর আবার চেষ্টা করুন',
+    };
+    const msg = msgs[err.code]||'❌ '+err.message;
+    if(errEl){errEl.textContent=msg;errEl.style.display='block';}
+  }
+}
+
+async function doGoogleLogin() {
+  try {
+    await window.fbGoogleLogin();
+    showToast('✅ Google দিয়ে Login সফল! 🎉');
+    navigate('account',{tab:'orders'});
+  } catch(err) {
+    if(err.code !== 'auth/popup-closed-by-user') showToast('❌ Google login error: '+err.message);
+  }
+}
+
+async function doSignup() {
+  const fname = document.getElementById('su_fname')?.value?.trim();
+  const lname = document.getElementById('su_lname')?.value?.trim()||'';
+  const email = document.getElementById('su_email')?.value?.trim();
+  const pass  = document.getElementById('su_pass')?.value;
+  const agree = document.getElementById('su_agree')?.checked;
+  const errEl = document.getElementById('signupError');
+  const btn   = document.getElementById('signupSubmitBtn');
+  if(!fname||!email||!pass) {
+    if(errEl){errEl.textContent='⚠️ সব তারকাচিহ্নিত ঘর পূরণ করুন';errEl.style.display='block';}
+    return;
+  }
+  if(!agree) {
+    if(errEl){errEl.textContent='⚠️ Terms of Service-এ সম্মত হন';errEl.style.display='block';}
+    return;
+  }
+  if(pass.length < 6) {
+    if(errEl){errEl.textContent='⚠️ Password কমপক্ষে ৬ অক্ষর হতে হবে';errEl.style.display='block';}
+    return;
+  }
+  if(btn){btn.textContent='Creating...';btn.disabled=true;}
+  try {
+    await window.fbSignup(email, pass, (fname+' '+lname).trim());
+    showToast('🎉 Account তৈরি হয়েছে! GreenHaat-এ স্বাগতম!');
+    navigate('account',{tab:'orders'});
+  } catch(err) {
+    if(btn){btn.textContent='Create Account →';btn.disabled=false;}
+    const msgs = {
+      'auth/email-already-in-use':'❌ এই email দিয়ে আগেই account আছে। Login করুন।',
+      'auth/weak-password':'❌ Password কমপক্ষে ৬ অক্ষর হতে হবে',
+      'auth/invalid-email':'❌ Email address সঠিক নয়',
+    };
+    const msg = msgs[err.code]||'❌ '+err.message;
+    if(errEl){errEl.textContent=msg;errEl.style.display='block';}
+  }
+}
+
+async function doLogout() {
+  try {
+    await window.fbLogout();
+    showToast('👋 Logout হয়েছে। আবার আসবেন!');
+    // Restore cart & wishlist from localStorage on load
+try {
+  const sc = localStorage.getItem('gh_cart');
+  if(sc) state.cart = JSON.parse(sc);
+  const sw = localStorage.getItem('gh_wishlist');
+  if(sw) state.wishlist = JSON.parse(sw);
+} catch(e) {}
+navigate('home');
+  } catch(err) {
+    showToast('❌ Logout error: '+err.message);
+  }
+}
+
+async function doForgotPassword() {
+  const email = document.getElementById('login_email')?.value?.trim();
+  if(!email) { showToast('⚠️ আগে email লিখুন'); return; }
+  try {
+    await window.fbResetPassword(email);
+    showToast('📧 Password reset email পাঠানো হয়েছে! Inbox চেক করুন।');
+  } catch(err) {
+    showToast('❌ '+(err.code==='auth/user-not-found'?'এই email-এ account নেই':err.message));
+  }
+}
+
+async function placeOrder() {
+  const fname = document.getElementById('co_fname')?.value?.trim();
+  const lname = document.getElementById('co_lname')?.value?.trim()||'';
+  const email = document.getElementById('co_email')?.value?.trim();
+  const addr  = document.getElementById('co_addr')?.value?.trim();
+  const btn   = document.getElementById('placeOrderBtn');
+  if(!fname) { showToast('⚠️ Please fill in your name'); return; }
+  if(!addr)  { showToast('⚠️ Please enter a delivery address'); return; }
+  const total = cartTotal() + (cartTotal()>=500?0:60);
+  const orderId = '#GH-0' + Math.floor(Math.random()*900+100);
+  const orderData = {
+    orderId,
+    total,
+    items: state.cart.map(i=>({id:i.id,name:i.name,price:i.price,qty:i.qty,emoji:i.emoji})),
+    status: 'processing',
+    date: new Date().toLocaleDateString('en-BD'),
+    customerName: (fname+' '+lname).trim(),
+    customerEmail: email||state.user?.email||'',
+    deliveryAddress: addr,
+    paymentMethod: document.querySelector('.payment-option.selected .payment-name')?.textContent||'Cash on Delivery',
+  };
+  if(btn){btn.textContent='Placing order...';btn.disabled=true;}
+  try {
+    if(window.fbSaveOrder) await window.fbSaveOrder(orderData);
+  } catch(e) { console.warn('Firestore save failed (non-critical):', e); }
+  state.orders.push({...orderData});
+  state.cart = [];
+  localStorage.removeItem('gh_cart');
+  updateBadges();
+  renderCartDrawer();
+  navigate('order-confirm', {orderId, total});
+}
+
+function selectPayment(el, name) {
+  document.querySelectorAll('.payment-option').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+  const bk = document.getElementById('bkashInput');
+  if(bk) bk.style.display = (name==='bKash'||name==='Nagad') ? 'block' : 'none';
+}
+
+function vrStep(n) {
+  state.vendorRegStep = n;
+  render('vendor-register');
+}
+
+async function vrSubmit() {
+  if(!document.getElementById('vrAgree')?.checked) { showToast('⚠️ Please agree to the Terms of Service'); return; }
+  const vendorData = {
+    businessName: document.getElementById('vr_bname')?.value?.trim()||'',
+    ownerName:    document.getElementById('vr_oname')?.value?.trim()||'',
+    phone:        document.getElementById('vr_phone')?.value?.trim()||'',
+    email:        document.getElementById('vr_email')?.value?.trim()||'',
+    location:     document.getElementById('vr_loc')?.value||'',
+    description:  document.getElementById('vr_desc')?.value?.trim()||'',
+    website:      document.getElementById('vr_web')?.value?.trim()||'',
+    date:         new Date().toLocaleDateString('en-BD'),
+    status:       'pending'
+  };
+  try { if(window.fbSaveVendorApp) await window.fbSaveVendorApp(vendorData); } catch(e) {}
+  vrStep(4);
+}
+
+function doSearch() {
+  const q = document.getElementById('prodSearch')?.value.toLowerCase();
+  if(!q) return;
+  const results = PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)||p.vendor.toLowerCase().includes(q)||p.tags.some(t=>t.toLowerCase().includes(q)));
+  const grid = document.getElementById('prodGrid');
+  if(grid) grid.innerHTML = results.length ? results.map(productCard).join('') : '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem">No products found. Try a different search.</p>';
+}
+
+function sortProducts() {
+  const val = document.getElementById('sortSelect')?.value;
+  const grid = document.getElementById('prodGrid');
+  if(!grid||!val) return;
+  let prods = [...PRODUCTS];
+  if(val==='price-low') prods.sort((a,b)=>a.price-b.price);
+  else if(val==='price-high') prods.sort((a,b)=>b.price-a.price);
+  else if(val==='rating') prods.sort((a,b)=>b.rating-a.rating);
+  grid.innerHTML = prods.map(productCard).join('');
+}
+
+function addAllToCart() {
+  state.wishlist.forEach(id=>addToCart(id));
+  showToast('✅ All wishlist items added to cart!');
+}
+
+function doSubscribe() {
+  const val = document.getElementById('nlEmail')?.value;
+  if(!val||!val.includes('@')) { showToast('⚠️ Please enter a valid email'); return; }
+  showToast('🎉 Subscribed! Welcome to the green side.');
+  if(document.getElementById('nlEmail')) document.getElementById('nlEmail').value='';
+}
+
+function submitContact() { showToast('✅ Message sent! We\'ll reply within 4 hours.'); }
+function submitReview() { showToast('✅ Review submitted! Thank you.'); }
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+// Restore cart & wishlist from localStorage on load
+try {
+  const sc = localStorage.getItem('gh_cart');
+  if(sc) state.cart = JSON.parse(sc);
+  const sw = localStorage.getItem('gh_wishlist');
+  if(sw) state.wishlist = JSON.parse(sw);
+} catch(e) {}
+navigate('home');
+</script>
+
+<!-- ═══════════════════════════════════════════════════════
+     ADMIN DASHBOARD — completely separate system
+     Access: click the hidden trigger or go to /?admin
+     Password: admin123 (change in ADMIN_PASS below)
+════════════════════════════════════════════════════════ -->
+<div id="adminRoot" style="display:none;position:fixed;inset:0;z-index:99999;font-family:'Geist',sans-serif;background:#f4f6f8;"></div>
+
+<style>
+/* ── ADMIN CSS ── */
+.adm{font-family:'Geist',sans-serif;}
+#adminRoot *{box-sizing:border-box;margin:0;padding:0;}
+.adm-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a3a2a 0%,#2d5a3d 100%);}
+.adm-login-card{background:#fff;border-radius:24px;padding:3rem 2.5rem;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+.adm-login-logo{font-size:1.4rem;font-weight:800;color:#1a3a2a;margin-bottom:.3rem;}
+.adm-login-sub{font-size:.85rem;color:#6b7280;margin-bottom:2rem;}
+.adm-input{width:100%;padding:.75rem 1rem;border:1.5px solid #e5e7eb;border-radius:10px;font-size:.9rem;font-family:'Geist',sans-serif;outline:none;transition:border-color .2s;}
+.adm-input:focus{border-color:#4a8c5c;}
+.adm-label{display:block;font-size:.8rem;font-weight:600;color:#1a3a2a;margin-bottom:.4rem;}
+.adm-fg{margin-bottom:1.1rem;}
+.adm-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.72rem 1.4rem;border-radius:10px;font-family:'Geist',sans-serif;font-weight:700;font-size:.88rem;border:none;cursor:pointer;transition:all .18s;}
+.adm-btn-primary{background:#1a3a2a;color:#fff;}
+.adm-btn-primary:hover{background:#2d5a3d;transform:translateY(-1px);}
+.adm-btn-green{background:#8bc34a;color:#1a3a2a;}
+.adm-btn-green:hover{background:#7cb342;}
+.adm-btn-outline{background:#fff;color:#1a3a2a;border:1.5px solid #e5e7eb;}
+.adm-btn-outline:hover{border-color:#4a8c5c;color:#4a8c5c;}
+.adm-btn-red{background:#fef2f2;color:#ef5350;border:1.5px solid #fecaca;}
+.adm-btn-red:hover{background:#fee2e2;}
+.adm-btn-sm{padding:.45rem .9rem;font-size:.78rem;}
+.adm-btn-full{width:100%;}
+
+/* Layout */
+.adm-shell{display:flex;min-height:100vh;}
+.adm-sidebar{width:240px;background:#1a3a2a;flex-shrink:0;display:flex;flex-direction:column;}
+.adm-sidebar-logo{padding:1.5rem 1.5rem 1rem;border-bottom:1px solid rgba(255,255,255,.08);}
+.adm-sidebar-logo-text{font-size:1.1rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:.4rem;}
+.adm-sidebar-logo-sub{font-size:.72rem;color:rgba(255,255,255,.35);margin-top:.15rem;}
+.adm-nav{flex:1;padding:1rem 0;}
+.adm-nav-item{display:flex;align-items:center;gap:.65rem;padding:.65rem 1.5rem;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;transition:all .18s;border-left:3px solid transparent;}
+.adm-nav-item:hover{color:#fff;background:rgba(255,255,255,.06);}
+.adm-nav-item.active{color:#fff;background:rgba(139,195,74,.12);border-left-color:#8bc34a;}
+.adm-nav-icon{font-size:1rem;width:20px;text-align:center;}
+.adm-nav-section{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25);padding:.8rem 1.5rem .3rem;}
+.adm-sidebar-footer{padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,.08);}
+.adm-sidebar-user{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;}
+.adm-sidebar-avatar{width:32px;height:32px;border-radius:50%;background:rgba(139,195,74,.2);display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+.adm-sidebar-uname{font-size:.82rem;font-weight:600;color:#fff;}
+.adm-sidebar-urole{font-size:.7rem;color:rgba(255,255,255,.35);}
+
+/* Main content */
+.adm-main{flex:1;overflow-y:auto;background:#f4f6f8;}
+.adm-topbar{background:#fff;border-bottom:1px solid #e5e7eb;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;}
+.adm-topbar-title{font-size:1.1rem;font-weight:800;color:#1a3a2a;}
+.adm-topbar-right{display:flex;align-items:center;gap:.8rem;}
+.adm-content{padding:2rem;}
+
+/* Stats */
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2rem;}
+.adm-stat{background:#fff;border-radius:16px;padding:1.4rem;border:1px solid #e5e7eb;}
+.adm-stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.9rem;}
+.adm-stat-num{font-size:1.7rem;font-weight:800;color:#1a3a2a;margin-bottom:.1rem;}
+.adm-stat-label{font-size:.78rem;color:#6b7280;}
+.adm-stat-delta{font-size:.72rem;font-weight:600;margin-top:.3rem;}
+.delta-up{color:#4a8c5c;}
+.delta-down{color:#ef5350;}
+
+/* Cards */
+.adm-card{background:#fff;border-radius:16px;border:1px solid #e5e7eb;overflow:hidden;margin-bottom:1.5rem;}
+.adm-card-header{padding:1.2rem 1.5rem;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between;}
+.adm-card-title{font-size:.95rem;font-weight:700;color:#1a3a2a;}
+.adm-card-body{padding:1.5rem;}
+
+/* Table */
+.adm-table{width:100%;border-collapse:collapse;}
+.adm-table th{text-align:left;font-size:.72rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;padding:.7rem 1rem;border-bottom:1.5px solid #f3f4f6;background:#fafafa;}
+.adm-table td{padding:.85rem 1rem;border-bottom:1px solid #f3f4f6;font-size:.85rem;color:#374151;vertical-align:middle;}
+.adm-table tr:last-child td{border-bottom:none;}
+.adm-table tr:hover td{background:#f9fafb;}
+.adm-badge{display:inline-flex;align-items:center;padding:.22rem .65rem;border-radius:100px;font-size:.7rem;font-weight:700;}
+.badge-green{background:#e8f5e0;color:#4a8c5c;}
+.badge-yellow{background:#fff8e1;color:#f59e0b;}
+.badge-blue{background:#e3f2fd;color:#1565c0;}
+.badge-red{background:#fef2f2;color:#ef5350;}
+.badge-gray{background:#f3f4f6;color:#6b7280;}
+
+/* Modal */
+.adm-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100000;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.adm-modal{background:#fff;border-radius:20px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+.adm-modal-header{padding:1.4rem 1.8rem;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1;}
+.adm-modal-title{font-size:1rem;font-weight:800;color:#1a3a2a;}
+.adm-modal-body{padding:1.8rem;}
+.adm-modal-footer{padding:1.2rem 1.8rem;border-top:1px solid #f3f4f6;display:flex;gap:.7rem;justify-content:flex-end;background:#fff;position:sticky;bottom:0;}
+.adm-close{background:none;border:none;font-size:1.2rem;color:#6b7280;cursor:pointer;padding:.2rem;}
+.adm-close:hover{color:#1a3a2a;}
+
+/* Image upload */
+.adm-img-upload{border:2px dashed #e5e7eb;border-radius:12px;padding:2rem;text-align:center;cursor:pointer;transition:border-color .2s;position:relative;overflow:hidden;}
+.adm-img-upload:hover{border-color:#4a8c5c;}
+.adm-img-upload input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.adm-img-preview{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-top:.8rem;display:none;}
+.adm-emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:.4rem;margin-top:.5rem;}
+.adm-emoji-btn{width:38px;height:38px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;background:#fff;}
+.adm-emoji-btn:hover,.adm-emoji-btn.selected{border-color:#4a8c5c;background:#eef7ee;}
+
+/* Activity feed */
+.adm-activity{display:flex;flex-direction:column;gap:.7rem;}
+.adm-act-item{display:flex;gap:.8rem;align-items:flex-start;}
+.adm-act-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:.35rem;}
+.adm-act-text{font-size:.83rem;color:#374151;line-height:1.5;}
+.adm-act-time{font-size:.72rem;color:#9ca3af;margin-top:.1rem;}
+
+/* User row */
+.adm-user-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4a8c5c,#8bc34a);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#fff;font-weight:700;flex-shrink:0;}
+
+/* Vendor card in admin */
+.adm-vendor-card{background:#fff;border:1.5px solid #e5e7eb;border-radius:14px;padding:1.3rem;display:flex;gap:1rem;align-items:flex-start;transition:border-color .2s;}
+.adm-vendor-card:hover{border-color:#4a8c5c;}
+
+/* Search */
+.adm-search{display:flex;align-items:center;gap:.5rem;background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:10px;padding:.5rem .9rem;transition:border-color .2s;}
+.adm-search:focus-within{border-color:#4a8c5c;background:#fff;}
+.adm-search input{border:none;outline:none;background:transparent;font-size:.85rem;font-family:'Geist',sans-serif;width:200px;}
+
+/* Toggle */
+.adm-toggle{width:40px;height:22px;border-radius:100px;background:#e5e7eb;position:relative;cursor:pointer;transition:background .2s;border:none;flex-shrink:0;}
+.adm-toggle.on{background:#4a8c5c;}
+.adm-toggle::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.adm-toggle.on::after{left:21px;}
+
+/* Grid 2 col */
+.adm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+/* Toast */
+.adm-toast{position:fixed;bottom:1.5rem;right:1.5rem;background:#1a3a2a;color:#fff;padding:.75rem 1.3rem;border-radius:12px;font-size:.83rem;font-weight:600;z-index:999999;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none;}
+.adm-toast.show{opacity:1;transform:translateY(0);}
+</style>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// ADMIN STATE & DATA
+// ═══════════════════════════════════════════════════════════
+const ADMIN_PASS = 'admin123';
+
+const adminState = {
+  loggedIn: false,
+  tab: 'dashboard',
+  editingProduct: null,
+  editingVendor: null,
+  modalOpen: false,
+};
+
+// Admin copies of data (live-editable)
+let adminProducts = JSON.parse(JSON.stringify(PRODUCTS));
+let adminVendors  = JSON.parse(JSON.stringify(VENDORS));
+
+// Simulated users/orders for display
+const adminUsers = [
+  {id:1, name:'Farhana Islam', email:'farhana@gmail.com', phone:'01711-XXXXXX', joined:'Mar 1, 2025', orders:3, spent:1380, status:'active'},
+  {id:2, name:'Rafiq Hassan',  email:'rafiq@yahoo.com',  phone:'01812-XXXXXX', joined:'Feb 14, 2025', orders:1, spent:480, status:'active'},
+  {id:3, name:'Nadia Ahmed',   email:'nadia@email.com',  phone:'01911-XXXXXX', joined:'Mar 10, 2025', orders:2, spent:870, status:'active'},
+  {id:4, name:'Karim Uddin',   email:'karim@gmail.com',  phone:'01611-XXXXXX', joined:'Jan 28, 2025', orders:4, spent:2100, status:'active'},
+  {id:5, name:'Sumaiya Begum', email:'sumaiya@bd.com',   phone:'01511-XXXXXX', joined:'Mar 15, 2025', orders:1, spent:320, status:'new'},
+];
+
+const adminOrders = [
+  {id:'#GH-0042', customer:'Farhana Islam', items:'Bamboo Cutlery, Shampoo Bar', total:500, date:'Mar 12, 2025', status:'delivered', payment:'bKash'},
+  {id:'#GH-0051', customer:'Rafiq Hassan',  items:'Stainless Steel Bottle', total:480, date:'Mar 13, 2025', status:'processing', payment:'Nagad'},
+  {id:'#GH-0063', customer:'Nadia Ahmed',   items:'Jute Bags x3, Soy Candle', total:610, date:'Mar 15, 2025', status:'shipped', payment:'Card'},
+  {id:'#GH-0071', customer:'Karim Uddin',   items:'Organic Cotton Tee, Cork Yoga Mat', total:1850, date:'Mar 16, 2025', status:'pending', payment:'COD'},
+  {id:'#GH-0078', customer:'Sumaiya Begum', items:'Bamboo Cutlery Set', total:320, date:'Mar 17, 2025', status:'processing', payment:'bKash'},
+];
+
+const vendorApps = [
+  {id:1, name:'SolarCraft BD',  owner:'Hasibur Rahman', email:'hasib@gmail.com', loc:'Comilla', cat:'Home & Solar', date:'Mar 14, 2025', status:'pending'},
+  {id:2, name:'ClayPot Studio', owner:'Sharmin Akter',  email:'sharmin@bd.com', loc:'Bogura',  cat:'Home & Décor',  date:'Mar 16, 2025', status:'pending'},
+];
+
+// ═══════════════════════════════════════════════════════════
+// ADMIN ENTRY
+// ═══════════════════════════════════════════════════════════
+function openAdmin() {
+  document.getElementById('adminRoot').style.display = 'block';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('mainNav').style.display = 'none';
+  document.getElementById('footer').style.display = 'none';
+  document.getElementById('cartDrawer').style.display = 'none';
+  document.getElementById('cartOverlay').style.display = 'none';
+  renderAdmin();
+}
+
+function closeAdmin() {
+  adminState.loggedIn = false;
+  document.getElementById('adminRoot').style.display = 'none';
+  document.getElementById('app').style.display = '';
+  document.getElementById('mainNav').style.display = '';
+  document.getElementById('footer').style.display = '';
+  document.getElementById('cartDrawer').style.display = '';
+  document.getElementById('cartOverlay').style.display = '';
+}
+
+function renderAdmin() {
+  const root = document.getElementById('adminRoot');
+  if (!adminState.loggedIn) {
+    root.innerHTML = admLoginHTML();
+    return;
+  }
+  root.innerHTML = `<div class="adm-shell">${admSidebar()}${admMainArea()}</div><div class="adm-toast" id="admToast"></div>`;
+  renderAdmTab(adminState.tab);
+}
+
+// ═══════════════════════════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════════════════════════
+function admLoginHTML() {
+  return `
+  <div class="adm-login">
+    <div class="adm-login-card">
+      <div class="adm-login-logo">🌿 GreenHaat</div>
+      <div class="adm-login-sub">Admin Dashboard — Sign in to manage your store</div>
+      <div class="adm-fg"><label class="adm-label">Username</label><input class="adm-input" id="adm_user" placeholder="admin" value="admin"></div>
+      <div class="adm-fg"><label class="adm-label">Password</label><input class="adm-input" type="password" id="adm_pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')admLogin()"></div>
+      <button class="adm-btn adm-btn-primary adm-btn-full" onclick="admLogin()" style="margin-top:.4rem">Sign In →</button>
+      <div id="adm_err" style="color:#ef5350;font-size:.8rem;margin-top:.7rem;text-align:center;min-height:1rem"></div>
+      <div style="margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid #f3f4f6;text-align:center">
+        <button style="font-size:.8rem;color:#6b7280;background:none;border:none;cursor:pointer" onclick="closeAdmin()">← Back to Store</button>
+      </div>
+      <div style="margin-top:1rem;background:#f9fafb;border-radius:10px;padding:.8rem;font-size:.75rem;color:#9ca3af;text-align:center">Default password: <strong style="color:#1a3a2a">admin123</strong></div>
+    </div>
+  </div>`;
+}
+
+function admLogin() {
+  const pass = document.getElementById('adm_pass').value;
+  if (pass === ADMIN_PASS) {
+    adminState.loggedIn = true;
+    adminState.tab = 'dashboard';
+    renderAdmin();
+  } else {
+    document.getElementById('adm_err').textContent = '⚠️ Wrong password. Try: admin123';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════════════════════════
+function admSidebar() {
+  const items = [
+    {id:'dashboard', icon:'📊', label:'Dashboard'},
+    {id:'products',  icon:'📦', label:'Products'},
+    {id:'vendors',   icon:'🏪', label:'Vendors'},
+    {id:'orders',    icon:'🧾', label:'Orders'},
+    {id:'customers', icon:'👥', label:'Customers'},
+    {id:'applications', icon:'📝', label:'Vendor Applications', badge: vendorApps.filter(a=>a.status==='pending').length},
+    {id:'settings',  icon:'⚙️', label:'Settings'},
+  ];
+  return `
+  <div class="adm-sidebar">
+    <div class="adm-sidebar-logo">
+      <div class="adm-sidebar-logo-text"><span style="color:#8bc34a">Green</span>Haat</div>
+      <div class="adm-sidebar-logo-sub">Admin Dashboard</div>
+    </div>
+    <nav class="adm-nav">
+      ${items.map(i=>`
+      <div class="adm-nav-item${adminState.tab===i.id?' active':''}" onclick="switchAdmTab('${i.id}')">
+        <span class="adm-nav-icon">${i.icon}</span>
+        <span style="flex:1">${i.label}</span>
+        ${i.badge?`<span style="background:#ef5350;color:#fff;font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:100px">${i.badge}</span>`:''}
+      </div>`).join('')}
+    </nav>
+    <div class="adm-sidebar-footer">
+      <div class="adm-sidebar-user">
+        <div class="adm-sidebar-avatar">👤</div>
+        <div><div class="adm-sidebar-uname">Privu Ahmed</div><div class="adm-sidebar-urole">Super Admin</div></div>
+      </div>
+      <div style="display:flex;gap:.5rem">
+        <button class="adm-btn adm-btn-outline adm-btn-sm" style="flex:1" onclick="closeAdmin()">← Store</button>
+        <button class="adm-btn adm-btn-outline adm-btn-sm" onclick="admLogout()">Sign Out</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function admMainArea() {
+  return `
+  <div class="adm-main">
+    <div class="adm-topbar">
+      <div class="adm-topbar-title" id="admTopTitle">Dashboard</div>
+      <div class="adm-topbar-right">
+        <div class="adm-search"><span style="color:#9ca3af">🔍</span><input placeholder="Search anything..." id="admSearchInput"></div>
+        <div style="font-size:.8rem;color:#6b7280">🌿 Store: <span style="color:#4a8c5c;font-weight:700">Live</span></div>
+        <button class="adm-btn adm-btn-green adm-btn-sm" onclick="window.open('','_self');closeAdmin()">View Store →</button>
+      </div>
+    </div>
+    <div class="adm-content" id="admContent"></div>
+  </div>`;
+}
+
+function switchAdmTab(tab) {
+  adminState.tab = tab;
+  document.querySelectorAll('.adm-nav-item').forEach(el => {
+    el.classList.toggle('active', el.textContent.trim().toLowerCase().includes(tab) || el.getAttribute('onclick')?.includes(tab));
+  });
+  // Re-render sidebar active state cleanly
+  const shell = document.querySelector('.adm-shell');
+  if(shell) shell.querySelector('.adm-sidebar').outerHTML; // just trigger re-render via tab content
+  renderAdmTab(tab);
+  const titles = {dashboard:'Dashboard',products:'Products',vendors:'Vendors',orders:'Orders',customers:'Customers',applications:'Vendor Applications',settings:'Settings'};
+  const titleEl = document.getElementById('admTopTitle');
+  if(titleEl) titleEl.textContent = titles[tab] || tab;
+}
+
+function renderAdmTab(tab) {
+  const c = document.getElementById('admContent');
+  if(!c) return;
+  switch(tab) {
+    case 'dashboard':    c.innerHTML = admDashboard(); break;
+    case 'products':     c.innerHTML = admProducts(); break;
+    case 'vendors':      c.innerHTML = admVendors(); break;
+    case 'orders':       c.innerHTML = admOrders(); break;
+    case 'customers':    c.innerHTML = admCustomers(); break;
+    case 'applications': c.innerHTML = admApplications(); break;
+    case 'settings':     c.innerHTML = admSettings(); break;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════════
+function admDashboard() {
+  const totalRev = adminOrders.reduce((s,o)=>s+o.total,0);
+  return `
+  <div class="adm-stats">
+    <div class="adm-stat">
+      <div class="adm-stat-icon" style="background:#e8f5e0">💰</div>
+      <div class="adm-stat-num">৳ ${totalRev.toLocaleString()}</div>
+      <div class="adm-stat-label">Total Revenue</div>
+      <div class="adm-stat-delta delta-up">↑ 24% this month</div>
+    </div>
+    <div class="adm-stat">
+      <div class="adm-stat-icon" style="background:#e3f2fd">🧾</div>
+      <div class="adm-stat-num">${adminOrders.length}</div>
+      <div class="adm-stat-label">Total Orders</div>
+      <div class="adm-stat-delta delta-up">↑ 3 new today</div>
+    </div>
+    <div class="adm-stat">
+      <div class="adm-stat-icon" style="background:#fce4ec">👥</div>
+      <div class="adm-stat-num">${adminUsers.length}</div>
+      <div class="adm-stat-label">Registered Users</div>
+      <div class="adm-stat-delta delta-up">↑ 2 this week</div>
+    </div>
+    <div class="adm-stat">
+      <div class="adm-stat-icon" style="background:#fff8e1">📦</div>
+      <div class="adm-stat-num">${adminProducts.length}</div>
+      <div class="adm-stat-label">Active Products</div>
+      <div class="adm-stat-delta delta-up">↑ ${adminVendors.length} vendors</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:1.5rem">
+    <div class="adm-card">
+      <div class="adm-card-header"><div class="adm-card-title">Recent Orders</div><button class="adm-btn adm-btn-outline adm-btn-sm" onclick="switchAdmTab('orders')">View All</button></div>
+      <table class="adm-table">
+        <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Payment</th></tr></thead>
+        <tbody>
+          ${adminOrders.slice(0,4).map(o=>`<tr>
+            <td style="font-weight:700;color:#1a3a2a">${o.id}</td>
+            <td>${o.customer}</td>
+            <td style="font-weight:600">৳ ${o.total}</td>
+            <td>${admStatusBadge(o.status)}</td>
+            <td><span class="adm-badge badge-gray">${o.payment}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-card">
+      <div class="adm-card-header"><div class="adm-card-title">Recent Activity</div></div>
+      <div class="adm-card-body">
+        <div class="adm-activity">
+          ${[
+            ['#4a8c5c','New order #GH-0078 placed by Sumaiya Begum','2 min ago'],
+            ['#8bc34a','New vendor application: ClayPot Studio','1 hr ago'],
+            ['#1565c0','User Nadia Ahmed created an account','3 hrs ago'],
+            ['#f59e0b','Order #GH-0063 shipped successfully','5 hrs ago'],
+            ['#4a8c5c','New product added: Cork Yoga Mat','Yesterday'],
+            ['#ef5350','Order #GH-0041 return requested','Yesterday'],
+          ].map(([c,t,time])=>`<div class="adm-act-item"><div class="adm-act-dot" style="background:${c}"></div><div><div class="adm-act-text">${t}</div><div class="adm-act-time">${time}</div></div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem">
+    <div class="adm-card" style="cursor:pointer" onclick="switchAdmTab('products')">
+      <div class="adm-card-body" style="display:flex;align-items:center;gap:1rem">
+        <div style="width:44px;height:44px;border-radius:12px;background:#e8f5e0;display:flex;align-items:center;justify-content:center;font-size:1.3rem">📦</div>
+        <div><div style="font-weight:700;color:#1a3a2a;margin-bottom:.15rem">Manage Products</div><div style="font-size:.8rem;color:#6b7280">Add, edit, or remove listings</div></div>
+        <span style="margin-left:auto;color:#9ca3af">→</span>
+      </div>
+    </div>
+    <div class="adm-card" style="cursor:pointer" onclick="switchAdmTab('vendors')">
+      <div class="adm-card-body" style="display:flex;align-items:center;gap:1rem">
+        <div style="width:44px;height:44px;border-radius:12px;background:#fff8e1;display:flex;align-items:center;justify-content:center;font-size:1.3rem">🏪</div>
+        <div><div style="font-weight:700;color:#1a3a2a;margin-bottom:.15rem">Manage Vendors</div><div style="font-size:.8rem;color:#6b7280">View and edit vendor profiles</div></div>
+        <span style="margin-left:auto;color:#9ca3af">→</span>
+      </div>
+    </div>
+    <div class="adm-card" style="cursor:pointer" onclick="switchAdmTab('applications')">
+      <div class="adm-card-body" style="display:flex;align-items:center;gap:1rem">
+        <div style="width:44px;height:44px;border-radius:12px;background:#fce4ec;display:flex;align-items:center;justify-content:center;font-size:1.3rem">📝</div>
+        <div><div style="font-weight:700;color:#1a3a2a;margin-bottom:.15rem">Vendor Applications</div><div style="font-size:.8rem;color:#6b7280">${vendorApps.filter(a=>a.status==='pending').length} pending review</div></div>
+        <span style="margin-left:auto;color:#9ca3af">→</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// PRODUCTS MANAGER
+// ═══════════════════════════════════════════════════════════
+function admProducts() {
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+    <div>
+      <div style="font-size:1.1rem;font-weight:800;color:#1a3a2a">Products <span style="font-size:.85rem;font-weight:400;color:#6b7280">(${adminProducts.length} total)</span></div>
+    </div>
+    <button class="adm-btn adm-btn-green" onclick="openProductModal(null)">+ Add New Product</button>
+  </div>
+  <div class="adm-card">
+    <div class="adm-card-header">
+      <div class="adm-card-title">All Products</div>
+      <div style="display:flex;gap:.6rem;align-items:center">
+        <div class="adm-search" style="width:auto"><span style="color:#9ca3af;font-size:.85rem">🔍</span><input placeholder="Search products..." style="width:160px" oninput="filterAdmProducts(this.value)"></div>
+      </div>
+    </div>
+    <table class="adm-table" id="admProdTable">
+      <thead><tr><th>Product</th><th>Category</th><th>Vendor</th><th>Price</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="admProdBody">${admProductRows()}</tbody>
+    </table>
+  </div>`;
+}
+
+function admProductRows(prods) {
+  const list = prods || adminProducts;
+  return list.map(p=>`
+  <tr>
+    <td>
+      <div style="display:flex;align-items:center;gap:.8rem">
+        <div style="width:42px;height:42px;border-radius:10px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">${p.emoji}</div>
+        <div><div style="font-weight:600;color:#1a3a2a;font-size:.88rem">${p.name}</div><div style="font-size:.72rem;color:#9ca3af">#P-${String(p.id).padStart(3,'0')}</div></div>
+      </div>
+    </td>
+    <td><span class="adm-badge badge-blue">${p.cat}</span></td>
+    <td style="font-size:.83rem">${p.vendor}</td>
+    <td style="font-weight:700;color:#1a3a2a">৳ ${p.price}${p.oldPrice?`<span style="font-size:.72rem;color:#9ca3af;text-decoration:line-through;margin-left:.3rem">৳${p.oldPrice}</span>`:''}</td>
+    <td><span style="color:#f59e0b">★</span> ${p.rating}</td>
+    <td><span class="adm-badge badge-green">Active</span></td>
+    <td>
+      <div style="display:flex;gap:.4rem">
+        <button class="adm-btn adm-btn-outline adm-btn-sm" onclick="openProductModal(${p.id})">✏️ Edit</button>
+        <button class="adm-btn adm-btn-red adm-btn-sm" onclick="deleteProduct(${p.id})">🗑️</button>
+      </div>
+    </td>
+  </tr>`).join('');
+}
+
+function filterAdmProducts(q) {
+  const filtered = q ? adminProducts.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.vendor.toLowerCase().includes(q.toLowerCase())) : adminProducts;
+  const body = document.getElementById('admProdBody');
+  if(body) body.innerHTML = admProductRows(filtered);
+}
+
+function openProductModal(id) {
+  const p = id ? adminProducts.find(x=>x.id===id) : null;
+  const isNew = !p;
+  const vendors = adminVendors.map(v=>`<option value="${v.id}" ${p&&p.vendorId===v.id?'selected':''}>${v.name}</option>`).join('');
+  const emojis = ['🎋','🧴','📓','🥤','🕯️','🛍️','🪥','👕','🍯','🥥','🧘','👜','🌿','🍵','♻️','🌱','🪴','🧺','🧼','🫙','🥗','🌾'];
+  const selectedEmoji = p?.emoji || '🌿';
+
+  const modal = document.createElement('div');
+  modal.className = 'adm-modal-overlay';
+  modal.id = 'admModal';
+  modal.innerHTML = `
+  <div class="adm-modal" onclick="event.stopPropagation()">
+    <div class="adm-modal-header">
+      <div class="adm-modal-title">${isNew ? '➕ Add New Product' : '✏️ Edit Product'}</div>
+      <button class="adm-close" onclick="closeAdmModal()">✕</button>
+    </div>
+    <div class="adm-modal-body">
+
+      <div class="adm-fg">
+        <label class="adm-label">Product Image / Icon</label>
+        <div class="adm-img-upload" id="imgUploadZone">
+          <input type="file" accept="image/*" onchange="handleImgUpload(event)">
+          <div id="imgUploadInner">
+            <div style="font-size:2rem;margin-bottom:.4rem" id="selectedEmojiDisplay">${selectedEmoji}</div>
+            <div style="font-size:.82rem;color:#6b7280">Upload an image, or pick an emoji below</div>
+            <div style="font-size:.72rem;color:#9ca3af;margin-top:.2rem">JPG, PNG, WebP up to 5MB</div>
+          </div>
+          <img id="admImgPreview" class="adm-img-preview">
+        </div>
+        <div style="margin-top:.6rem">
+          <div style="font-size:.75rem;font-weight:600;color:#6b7280;margin-bottom:.4rem">Quick Emoji Picker:</div>
+          <div class="adm-emoji-grid">
+            ${emojis.map(e=>`<button class="adm-emoji-btn${e===selectedEmoji?' selected':''}" onclick="selectEmoji('${e}',this)" type="button">${e}</button>`).join('')}
+          </div>
+        </div>
+        <input type="hidden" id="pm_emoji" value="${selectedEmoji}">
+      </div>
+
+      <div class="adm-fg"><label class="adm-label">Product Name *</label><input class="adm-input" id="pm_name" placeholder="e.g. Bamboo Cutlery Set (5 pcs)" value="${p?.name||''}"></div>
+
+      <div class="adm-grid2">
+        <div class="adm-fg"><label class="adm-label">Price (৳) *</label><input class="adm-input" id="pm_price" type="number" placeholder="320" value="${p?.price||''}"></div>
+        <div class="adm-fg"><label class="adm-label">Original Price (৳) <span style="font-weight:400;color:#9ca3af">for sale badge</span></label><input class="adm-input" id="pm_oldprice" type="number" placeholder="400" value="${p?.oldPrice||''}"></div>
+      </div>
+
+      <div class="adm-grid2">
+        <div class="adm-fg"><label class="adm-label">Category *</label>
+          <select class="adm-input" id="pm_cat">
+            ${['kitchen','personal','stationery','home','fashion'].map(c=>`<option value="${c}" ${p?.cat===c?'selected':''}>${c.charAt(0).toUpperCase()+c.slice(1)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="adm-fg"><label class="adm-label">Vendor *</label>
+          <select class="adm-input" id="pm_vendor">${vendors}</select>
+        </div>
+      </div>
+
+      <div class="adm-fg"><label class="adm-label">Product Description *</label><textarea class="adm-input" id="pm_desc" style="min-height:90px;resize:vertical" placeholder="Describe the product, materials, benefits...">${p?.desc||''}</textarea></div>
+
+      <div class="adm-fg"><label class="adm-label">Tags <span style="font-weight:400;color:#9ca3af">comma separated</span></label><input class="adm-input" id="pm_tags" placeholder="Bamboo, Reusable, Zero Waste" value="${p?.tags?.join(', ')||''}"></div>
+
+      <div class="adm-grid2">
+        <div class="adm-fg"><label class="adm-label">Badge</label>
+          <select class="adm-input" id="pm_badge">
+            <option value="" ${!p?.badge?'selected':''}>No badge</option>
+            <option value="pop" ${p?.badge==='pop'?'selected':''}>Popular</option>
+            <option value="new" ${p?.badge==='new'?'selected':''}>New</option>
+            <option value="sale" ${p?.badge==='sale'?'selected':''}>Sale</option>
+          </select>
+        </div>
+        <div class="adm-fg"><label class="adm-label">Rating (1-5)</label><input class="adm-input" id="pm_rating" type="number" min="1" max="5" step="0.1" value="${p?.rating||4.5}"></div>
+      </div>
+    </div>
+    <div class="adm-modal-footer">
+      <button class="adm-btn adm-btn-outline" onclick="closeAdmModal()">Cancel</button>
+      <button class="adm-btn adm-btn-green" onclick="saveProduct(${id||'null'})">${isNew?'Add Product':'Save Changes'}</button>
+    </div>
+  </div>`;
+  document.getElementById('adminRoot').appendChild(modal);
+  modal.onclick = closeAdmModal;
+}
+
+function selectEmoji(e, btn) {
+  document.querySelectorAll('.adm-emoji-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('pm_emoji').value = e;
+  document.getElementById('selectedEmojiDisplay').textContent = e;
+  document.getElementById('admImgPreview').style.display = 'none';
+}
+
+function handleImgUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const preview = document.getElementById('admImgPreview');
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    document.getElementById('selectedEmojiDisplay').textContent = '🖼️';
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveProduct(id) {
+  const name = document.getElementById('pm_name').value.trim();
+  const price = parseFloat(document.getElementById('pm_price').value);
+  if (!name || !price) { admToast('⚠️ Name and price are required'); return; }
+
+  const vendorSelect = document.getElementById('pm_vendor');
+  const vendorId = parseInt(vendorSelect.value);
+  const vendor = adminVendors.find(v=>v.id===vendorId);
+  const tags = document.getElementById('pm_tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const oldPrice = parseFloat(document.getElementById('pm_oldprice').value) || undefined;
+
+  const productData = {
+    id: id || (Math.max(...adminProducts.map(p=>p.id)) + 1),
+    name,
+    price,
+    oldPrice,
+    emoji: document.getElementById('pm_emoji').value,
+    cat: document.getElementById('pm_cat').value,
+    vendor: vendor?.name || '',
+    vendorId,
+    loc: vendor?.loc || '',
+    badge: document.getElementById('pm_badge').value || null,
+    tags,
+    rating: parseFloat(document.getElementById('pm_rating').value) || 4.5,
+    reviews: id ? adminProducts.find(p=>p.id===id)?.reviews || 0 : 0,
+    desc: document.getElementById('pm_desc').value.trim(),
+  };
+
+  if (id) {
+    const idx = adminProducts.findIndex(p=>p.id===id);
+    adminProducts[idx] = productData;
+    // Also update the main PRODUCTS array so store reflects changes
+    const mainIdx = PRODUCTS.findIndex(p=>p.id===id);
+    if(mainIdx>=0) PRODUCTS[mainIdx] = productData;
+    admToast('✅ Product updated!');
+  } else {
+    adminProducts.push(productData);
+    PRODUCTS.push(productData);
+    admToast('✅ Product added to store!');
+  }
+
+  closeAdmModal();
+  renderAdmTab('products');
+}
+
+function deleteProduct(id) {
+  if (!confirm('Delete this product? It will be removed from the store.')) return;
+  adminProducts = adminProducts.filter(p=>p.id!==id);
+  const idx = PRODUCTS.findIndex(p=>p.id===id);
+  if(idx>=0) PRODUCTS.splice(idx,1);
+  admToast('🗑️ Product deleted');
+  renderAdmTab('products');
+}
+
+function closeAdmModal() {
+  const m = document.getElementById('admModal');
+  if(m) m.remove();
+}
+
+// ═══════════════════════════════════════════════════════════
+// VENDORS MANAGER
+// ═══════════════════════════════════════════════════════════
+function admVendors() {
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+    <div style="font-size:1.1rem;font-weight:800;color:#1a3a2a">Vendors <span style="font-size:.85rem;font-weight:400;color:#6b7280">(${adminVendors.length} active)</span></div>
+    <button class="adm-btn adm-btn-green" onclick="openVendorModal(null)">+ Add New Vendor</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem" id="admVendorGrid">
+    ${adminVendors.map(v=>`
+    <div class="adm-vendor-card">
+      <div style="width:50px;height:50px;border-radius:14px;background:${v.bg};display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">${v.emoji}</div>
+      <div style="flex:1">
+        <div style="font-weight:700;color:#1a3a2a;margin-bottom:.15rem">${v.name}</div>
+        <div style="font-size:.75rem;color:#6b7280;margin-bottom:.5rem">📍 ${v.loc} · Since ${v.since}</div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.7rem">${v.tags.map(t=>`<span class="adm-badge badge-blue">${t}</span>`).join('')}</div>
+        <div style="display:flex;gap:1.2rem;margin-bottom:.8rem">
+          <div><span style="font-weight:700;color:#1a3a2a;font-size:.95rem">${v.products}</span> <span style="font-size:.72rem;color:#9ca3af">Products</span></div>
+          <div><span style="font-weight:700;color:#1a3a2a;font-size:.95rem">${v.rating}★</span> <span style="font-size:.72rem;color:#9ca3af">Rating</span></div>
+          <div><span style="font-weight:700;color:#1a3a2a;font-size:.95rem">${v.sales}</span> <span style="font-size:.72rem;color:#9ca3af">Sales</span></div>
+        </div>
+        <div style="display:flex;gap:.5rem">
+          <button class="adm-btn adm-btn-outline adm-btn-sm" onclick="openVendorModal(${v.id})">✏️ Edit</button>
+          <button class="adm-btn adm-btn-outline adm-btn-sm" onclick="viewVendorProducts(${v.id})">📦 Products</button>
+          <button class="adm-btn adm-btn-red adm-btn-sm" onclick="deleteVendor(${v.id})">🗑️</button>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function openVendorModal(id) {
+  const v = id ? adminVendors.find(x=>x.id===id) : null;
+  const isNew = !v;
+  const modal = document.createElement('div');
+  modal.className = 'adm-modal-overlay';
+  modal.id = 'admModal';
+  modal.onclick = closeAdmModal;
+  modal.innerHTML = `
+  <div class="adm-modal" onclick="event.stopPropagation()">
+    <div class="adm-modal-header">
+      <div class="adm-modal-title">${isNew?'➕ Add New Vendor':'✏️ Edit Vendor'}</div>
+      <button class="adm-close" onclick="closeAdmModal()">✕</button>
+    </div>
+    <div class="adm-modal-body">
+      <div class="adm-fg"><label class="adm-label">Vendor Emoji / Icon</label>
+        <div class="adm-emoji-grid">
+          ${['🌱','✨','📗','💧','🕯️','🌾','🧵','🏺','🌿','🍃','♻️','🌍'].map(e=>`<button class="adm-emoji-btn${v?.emoji===e?' selected':''}" onclick="selectVendorEmoji('${e}',this)" type="button">${e}</button>`).join('')}
+        </div>
+        <input type="hidden" id="vm_emoji" value="${v?.emoji||'🌱'}">
+      </div>
+      <div class="adm-grid2">
+        <div class="adm-fg"><label class="adm-label">Vendor / Store Name *</label><input class="adm-input" id="vm_name" placeholder="e.g. EcoRoots BD" value="${v?.name||''}"></div>
+        <div class="adm-fg"><label class="adm-label">Owner Name</label><input class="adm-input" id="vm_owner" placeholder="Full name" value="${v?.owner||''}"></div>
+      </div>
+      <div class="adm-grid2">
+        <div class="adm-fg"><label class="adm-label">Location *</label>
+          <select class="adm-input" id="vm_loc">
+            ${['Dhaka','Chittagong','Sylhet','Rajshahi','Khulna','Barishal','Comilla','Bogura','Other'].map(l=>`<option ${v?.loc===l?'selected':''}>${l}</option>`).join('')}
+          </select>
+        </div>
+        <div class="adm-fg"><label class="adm-label">Since (Year)</label><input class="adm-input" id="vm_since" placeholder="2023" value="${v?.since||'2024'}"></div>
+      </div>
+      <div class="adm-fg"><label class="adm-label">About / Description</label><textarea class="adm-input" id="vm_about" style="min-height:80px;resize:vertical" placeholder="What does this vendor sell? What makes them eco-friendly?">${v?.about||''}</textarea></div>
+      <div class="adm-fg"><label class="adm-label">Categories <span style="font-weight:400;color:#9ca3af">comma separated</span></label><input class="adm-input" id="vm_tags" placeholder="Kitchen, Household" value="${v?.tags?.join(', ')||''}"></div>
+      <div class="adm-grid2">
+        <div class="adm-fg"><label class="adm-label">Contact Email</label><input class="adm-input" id="vm_email" type="email" placeholder="vendor@email.com" value="${v?.email||''}"></div>
+        <div class="adm-fg"><label class="adm-label">Phone</label><input class="adm-input" id="vm_phone" placeholder="01XXXXXXXXX" value="${v?.phone||''}"></div>
+      </div>
+    </div>
+    <div class="adm-modal-footer">
+      <button class="adm-btn adm-btn-outline" onclick="closeAdmModal()">Cancel</button>
+      <button class="adm-btn adm-btn-green" onclick="saveVendor(${id||'null'})">${isNew?'Add Vendor':'Save Changes'}</button>
+    </div>
+  </div>`;
+  document.getElementById('adminRoot').appendChild(modal);
+}
+
+function selectVendorEmoji(e, btn) {
+  document.querySelectorAll('#admModal .adm-emoji-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('vm_emoji').value = e;
+}
+
+function saveVendor(id) {
+  const name = document.getElementById('vm_name').value.trim();
+  if(!name) { admToast('⚠️ Vendor name is required'); return; }
+  const tags = document.getElementById('vm_tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const vendorData = {
+    id: id || (Math.max(...adminVendors.map(v=>v.id)) + 1),
+    name,
+    emoji: document.getElementById('vm_emoji').value,
+    loc: document.getElementById('vm_loc').value,
+    since: document.getElementById('vm_since').value,
+    about: document.getElementById('vm_about').value.trim(),
+    tags,
+    email: document.getElementById('vm_email').value,
+    phone: document.getElementById('vm_phone').value,
+    owner: document.getElementById('vm_owner').value,
+    rating: id ? adminVendors.find(v=>v.id===id)?.rating||4.5 : 4.5,
+    products: id ? adminVendors.find(v=>v.id===id)?.products||0 : 0,
+    sales: id ? adminVendors.find(v=>v.id===id)?.sales||0 : 0,
+    bg: 'rgba(139,195,74,.12)',
+  };
+  if(id) {
+    const idx = adminVendors.findIndex(v=>v.id===id);
+    adminVendors[idx] = vendorData;
+    const mainIdx = VENDORS.findIndex(v=>v.id===id);
+    if(mainIdx>=0) VENDORS[mainIdx] = vendorData;
+    admToast('✅ Vendor updated!');
+  } else {
+    adminVendors.push(vendorData);
+    VENDORS.push(vendorData);
+    admToast('✅ Vendor added!');
+  }
+  closeAdmModal();
+  renderAdmTab('vendors');
+}
+
+function deleteVendor(id) {
+  if(!confirm('Remove this vendor? Their products will still exist.')) return;
+  adminVendors = adminVendors.filter(v=>v.id!==id);
+  const idx = VENDORS.findIndex(v=>v.id===id);
+  if(idx>=0) VENDORS.splice(idx,1);
+  admToast('🗑️ Vendor removed');
+  renderAdmTab('vendors');
+}
+
+function viewVendorProducts(id) {
+  const v = adminVendors.find(x=>x.id===id);
+  const prods = adminProducts.filter(p=>p.vendorId===id);
+  const modal = document.createElement('div');
+  modal.className = 'adm-modal-overlay';
+  modal.id = 'admModal';
+  modal.onclick = closeAdmModal;
+  modal.innerHTML = `
+  <div class="adm-modal" onclick="event.stopPropagation()">
+    <div class="adm-modal-header"><div class="adm-modal-title">${v?.emoji} ${v?.name} — Products (${prods.length})</div><button class="adm-close" onclick="closeAdmModal()">✕</button></div>
+    <div class="adm-modal-body">
+      ${prods.length===0?'<p style="color:#6b7280;text-align:center;padding:2rem">No products from this vendor yet.</p>':
+      prods.map(p=>`<div style="display:flex;align-items:center;gap:.8rem;padding:.8rem;border-radius:10px;border:1px solid #f3f4f6;margin-bottom:.5rem">
+        <div style="font-size:1.5rem">${p.emoji}</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:.88rem;color:#1a3a2a">${p.name}</div><div style="font-size:.75rem;color:#6b7280">৳ ${p.price}</div></div>
+        <button class="adm-btn adm-btn-outline adm-btn-sm" onclick="closeAdmModal();openProductModal(${p.id})">✏️ Edit</button>
+      </div>`).join('')}
+      <button class="adm-btn adm-btn-green" style="margin-top:1rem;width:100%" onclick="closeAdmModal();openProductModal(null)">+ Add Product for this Vendor</button>
+    </div>
+  </div>`;
+  document.getElementById('adminRoot').appendChild(modal);
+}
+
+// ═══════════════════════════════════════════════════════════
+// ORDERS
+// ═══════════════════════════════════════════════════════════
+function admOrders() {
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+    <div style="font-size:1.1rem;font-weight:800;color:#1a3a2a">Orders <span style="font-size:.85rem;font-weight:400;color:#6b7280">(${adminOrders.length} total)</span></div>
+    <div style="display:flex;gap:.8rem;align-items:center">
+      <div class="adm-search"><span style="color:#9ca3af;font-size:.85rem">🔍</span><input placeholder="Search by order ID..."></div>
+      <select class="adm-input" style="width:160px;padding:.5rem 1rem">
+        <option>All Statuses</option><option>Pending</option><option>Processing</option><option>Shipped</option><option>Delivered</option>
+      </select>
+    </div>
+  </div>
+  <div class="adm-card">
+    <table class="adm-table">
+      <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${adminOrders.map(o=>`<tr>
+          <td style="font-weight:700;color:#1a3a2a">${o.id}</td>
+          <td style="font-size:.83rem">${o.customer}</td>
+          <td style="font-size:.8rem;color:#6b7280;max-width:160px">${o.items}</td>
+          <td style="font-weight:700">৳ ${o.total}</td>
+          <td><span class="adm-badge badge-gray">${o.payment}</span></td>
+          <td style="font-size:.8rem;color:#6b7280">${o.date}</td>
+          <td>${admStatusBadge(o.status)}</td>
+          <td>
+            <select class="adm-input" style="padding:.3rem .6rem;font-size:.75rem;width:120px" onchange="updateOrderStatus('${o.id}',this.value)">
+              ${['pending','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>`).join('')}
+            </select>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function updateOrderStatus(id, status) {
+  const o = adminOrders.find(x=>x.id===id);
+  if(o) { o.status = status; admToast(`✅ Order ${id} → ${status}`); }
+}
+
+function admStatusBadge(s) {
+  const map = {delivered:'badge-green',processing:'badge-blue',shipped:'badge-yellow',pending:'badge-yellow',cancelled:'badge-red'};
+  return `<span class="adm-badge ${map[s]||'badge-gray'}">${s.charAt(0).toUpperCase()+s.slice(1)}</span>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// CUSTOMERS
+// ═══════════════════════════════════════════════════════════
+function admCustomers() {
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+    <div style="font-size:1.1rem;font-weight:800;color:#1a3a2a">Customers <span style="font-size:.85rem;font-weight:400;color:#6b7280">(${adminUsers.length} registered)</span></div>
+    <div class="adm-search"><span style="color:#9ca3af;font-size:.85rem">🔍</span><input placeholder="Search customers..." oninput="filterAdmCustomers(this.value)" style="width:180px"></div>
+  </div>
+  <div class="adm-card">
+    <table class="adm-table" id="admCustTable">
+      <thead><tr><th>Customer</th><th>Contact</th><th>Joined</th><th>Orders</th><th>Total Spent</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="admCustBody">${admCustomerRows()}</tbody>
+    </table>
+  </div>`;
+}
+
+function admCustomerRows(users) {
+  const list = users || adminUsers;
+  return list.map(u=>`<tr>
+    <td>
+      <div style="display:flex;align-items:center;gap:.7rem">
+        <div class="adm-user-avatar">${u.name.charAt(0)}</div>
+        <div><div style="font-weight:600;font-size:.88rem;color:#1a3a2a">${u.name}</div><div style="font-size:.72rem;color:#9ca3af">#U-${String(u.id).padStart(3,'0')}</div></div>
+      </div>
+    </td>
+    <td><div style="font-size:.82rem">${u.email}</div><div style="font-size:.75rem;color:#9ca3af">${u.phone}</div></td>
+    <td style="font-size:.82rem;color:#6b7280">${u.joined}</td>
+    <td style="font-weight:600;text-align:center">${u.orders}</td>
+    <td style="font-weight:700;color:#1a3a2a">৳ ${u.spent.toLocaleString()}</td>
+    <td><span class="adm-badge ${u.status==='new'?'badge-blue':'badge-green'}">${u.status==='new'?'New':'Active'}</span></td>
+    <td>
+      <button class="adm-btn adm-btn-outline adm-btn-sm" onclick="viewCustomer(${u.id})">View</button>
+    </td>
+  </tr>`).join('');
+}
+
+function filterAdmCustomers(q) {
+  const filtered = q ? adminUsers.filter(u=>u.name.toLowerCase().includes(q.toLowerCase())||u.email.toLowerCase().includes(q.toLowerCase())) : adminUsers;
+  const body = document.getElementById('admCustBody');
+  if(body) body.innerHTML = admCustomerRows(filtered);
+}
+
+function viewCustomer(id) {
+  const u = adminUsers.find(x=>x.id===id);
+  if(!u) return;
+  const modal = document.createElement('div');
+  modal.className = 'adm-modal-overlay';
+  modal.id = 'admModal';
+  modal.onclick = closeAdmModal;
+  modal.innerHTML = `
+  <div class="adm-modal" onclick="event.stopPropagation()">
+    <div class="adm-modal-header"><div class="adm-modal-title">👤 Customer Profile</div><button class="adm-close" onclick="closeAdmModal()">✕</button></div>
+    <div class="adm-modal-body">
+      <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1.5rem;padding:1.2rem;background:#f9fafb;border-radius:12px">
+        <div class="adm-user-avatar" style="width:52px;height:52px;font-size:1.2rem">${u.name.charAt(0)}</div>
+        <div>
+          <div style="font-size:1.05rem;font-weight:700;color:#1a3a2a">${u.name}</div>
+          <div style="font-size:.8rem;color:#6b7280">Member since ${u.joined}</div>
+          <span class="adm-badge ${u.status==='new'?'badge-blue':'badge-green'}" style="margin-top:.3rem">${u.status==='new'?'New User':'Active'}</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem">
+        ${[['📧 Email',u.email],['📱 Phone',u.phone],['🛒 Total Orders',u.orders+' orders'],['💰 Total Spent','৳ '+u.spent.toLocaleString()]].map(([l,v])=>`
+        <div style="padding:.9rem;background:#f9fafb;border-radius:10px">
+          <div style="font-size:.72rem;color:#9ca3af;margin-bottom:.2rem">${l.split(' ')[0]}</div>
+          <div style="font-size:.82rem;font-weight:600;color:#1a3a2a">${l.split(' ').slice(1).join(' ')}</div>
+          <div style="font-size:.88rem;color:#374151;margin-top:.15rem">${v}</div>
+        </div>`).join('')}
+      </div>
+      <div style="font-size:.85rem;font-weight:600;color:#1a3a2a;margin-bottom:.6rem">Recent Orders</div>
+      ${adminOrders.filter(o=>o.customer===u.name).map(o=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem;border-radius:8px;border:1px solid #f3f4f6;margin-bottom:.4rem;font-size:.82rem">
+        <span style="font-weight:600">${o.id}</span>
+        <span style="color:#6b7280">${o.items.slice(0,30)}...</span>
+        <span style="font-weight:700">৳ ${o.total}</span>
+        ${admStatusBadge(o.status)}
+      </div>`).join('') || '<p style="color:#9ca3af;font-size:.83rem">No orders yet</p>'}
+    </div>
+    <div class="adm-modal-footer">
+      <button class="adm-btn adm-btn-outline" onclick="closeAdmModal()">Close</button>
+      <button class="adm-btn adm-btn-red adm-btn-sm" onclick="admToast('📧 Email sent to '+adminUsers.find(u=>u.id==='+id+')?.name);closeAdmModal()">📧 Email Customer</button>
+    </div>
+  </div>`;
+  document.getElementById('adminRoot').appendChild(modal);
+}
+
+// ═══════════════════════════════════════════════════════════
+// VENDOR APPLICATIONS
+// ═══════════════════════════════════════════════════════════
+function admApplications() {
+  return `
+  <div style="font-size:1.1rem;font-weight:800;color:#1a3a2a;margin-bottom:1.5rem">Vendor Applications <span style="font-size:.85rem;font-weight:400;color:#6b7280">(${vendorApps.filter(a=>a.status==='pending').length} pending)</span></div>
+  ${vendorApps.map(a=>`
+  <div class="adm-card" style="margin-bottom:1rem">
+    <div class="adm-card-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+        <div>
+          <div style="font-size:1rem;font-weight:700;color:#1a3a2a;margin-bottom:.2rem">${a.name}</div>
+          <div style="font-size:.8rem;color:#6b7280;margin-bottom:.5rem">👤 ${a.owner} · 📧 ${a.email} · 📍 ${a.loc}</div>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+            <span class="adm-badge badge-blue">${a.cat}</span>
+            <span class="adm-badge ${a.status==='pending'?'badge-yellow':a.status==='approved'?'badge-green':'badge-red'}">${a.status.charAt(0).toUpperCase()+a.status.slice(1)}</span>
+            <span class="adm-badge badge-gray">Applied ${a.date}</span>
+          </div>
+        </div>
+        ${a.status==='pending'?`
+        <div style="display:flex;gap:.6rem">
+          <button class="adm-btn adm-btn-green adm-btn-sm" onclick="approveVendorApp(${a.id})">✅ Approve</button>
+          <button class="adm-btn adm-btn-red adm-btn-sm" onclick="rejectVendorApp(${a.id})">❌ Reject</button>
+          <button class="adm-btn adm-btn-outline adm-btn-sm" onclick="admToast('📧 Review email sent to ${a.email}')">📧 Request Info</button>
+        </div>`:
+        `<span class="adm-badge ${a.status==='approved'?'badge-green':'badge-red'}" style="font-size:.78rem;padding:.3rem .8rem">${a.status==='approved'?'✅ Approved':'❌ Rejected'}</span>`}
+      </div>
+    </div>
+  </div>`).join('')}
+  ${vendorApps.every(a=>a.status!=='pending')?`<div style="text-align:center;padding:3rem;color:#9ca3af;background:#fff;border-radius:16px;border:1.5px dashed #e5e7eb"><div style="font-size:2.5rem;margin-bottom:.5rem">✅</div><div>All applications reviewed!</div></div>`:''}`;
+}
+
+function approveVendorApp(id) {
+  const a = vendorApps.find(x=>x.id===id);
+  if(a) { a.status='approved'; admToast(`✅ ${a.name} approved! They can now list products.`); renderAdmTab('applications'); }
+}
+function rejectVendorApp(id) {
+  const a = vendorApps.find(x=>x.id===id);
+  if(a) { a.status='rejected'; admToast(`❌ ${a.name} application rejected.`); renderAdmTab('applications'); }
+}
+
+// ═══════════════════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════════════════
+function admSettings() {
+  return `
+  <div style="max-width:680px">
+    <div class="adm-card" style="margin-bottom:1.2rem">
+      <div class="adm-card-header"><div class="adm-card-title">🏪 Store Settings</div></div>
+      <div class="adm-card-body">
+        <div class="adm-fg"><label class="adm-label">Store Name</label><input class="adm-input" value="GreenHaat"></div>
+        <div class="adm-fg"><label class="adm-label">Tagline</label><input class="adm-input" value="Bangladesh's Eco Marketplace"></div>
+        <div class="adm-grid2">
+          <div class="adm-fg"><label class="adm-label">Support Email</label><input class="adm-input" value="support@greenhaat.com.bd"></div>
+          <div class="adm-fg"><label class="adm-label">WhatsApp</label><input class="adm-input" value="01XXXXXXXXX"></div>
+        </div>
+        <div class="adm-fg"><label class="adm-label">Free Shipping Threshold (৳)</label><input class="adm-input" type="number" value="500"></div>
+        <button class="adm-btn adm-btn-green" onclick="admToast('✅ Store settings saved!')">Save Settings</button>
+      </div>
+    </div>
+
+    <div class="adm-card" style="margin-bottom:1.2rem">
+      <div class="adm-card-header"><div class="adm-card-title">🔒 Security</div></div>
+      <div class="adm-card-body">
+        <div class="adm-fg"><label class="adm-label">Current Admin Password</label><input class="adm-input" type="password" placeholder="••••••••"></div>
+        <div class="adm-fg"><label class="adm-label">New Password</label><input class="adm-input" type="password" id="newAdmPass" placeholder="Min 8 characters"></div>
+        <div class="adm-fg"><label class="adm-label">Confirm New Password</label><input class="adm-input" type="password" id="confAdmPass" placeholder="Repeat password"></div>
+        <button class="adm-btn adm-btn-primary" onclick="changeAdmPass()">Update Password</button>
+      </div>
+    </div>
+
+    <div class="adm-card">
+      <div class="adm-card-header"><div class="adm-card-title">⚙️ Feature Toggles</div></div>
+      <div class="adm-card-body">
+        ${[['Show Marquee Banner','on'],['Enable Wishlist','on'],['Show Vendor Section on Home','on'],['Enable Newsletter Signup','on'],['Cash on Delivery','on'],['Maintenance Mode','off']].map(([label,def])=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:.8rem 0;border-bottom:1px solid #f3f4f6">
+          <div style="font-size:.88rem;color:#374151">${label}</div>
+          <button class="adm-toggle${def==='on'?' on':''}" onclick="this.classList.toggle('on');admToast('✅ Setting updated')"></button>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function changeAdmPass() {
+  const np = document.getElementById('newAdmPass')?.value;
+  const cp = document.getElementById('confAdmPass')?.value;
+  if(!np||np.length<8) { admToast('⚠️ Password must be at least 8 characters'); return; }
+  if(np!==cp) { admToast('⚠️ Passwords do not match'); return; }
+  admToast('✅ Password updated!');
+}
+
+// ═══════════════════════════════════════════════════════════
+// ADMIN TOAST & HELPERS
+// ═══════════════════════════════════════════════════════════
+function admToast(msg) {
+  const t = document.getElementById('admToast');
+  if(!t) return;
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+function admLogout() {
+  adminState.loggedIn = false;
+  renderAdmin();
+}
+
+// ═══════════════════════════════════════════════════════════
+// HIDDEN TRIGGER — triple click the footer copyright
+// Also accessible via ?admin in URL or the nav secret
+// ═══════════════════════════════════════════════════════════
+let adminClickCount = 0;
+document.addEventListener('click', e => {
+  if(e.target.closest('.footer-copy')) {
+    adminClickCount++;
+    if(adminClickCount >= 3) { adminClickCount = 0; openAdmin(); }
+    setTimeout(()=>adminClickCount=0, 1500);
+  }
+});
+
+// URL param trigger: add ?admin to URL
+if(window.location.search.includes('admin')) openAdmin();
+</script>
+</body>
+</html>
+greenhaat_full.html
+Displaying greenhaat_full.html.
